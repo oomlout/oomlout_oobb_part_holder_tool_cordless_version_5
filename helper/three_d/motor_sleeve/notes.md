@@ -1,0 +1,3 @@
+The lower arc supports the motor. The top arc and straight sides allow a lifted front insertion. The helper checks the complete bore axis against the uncut model, including its rounds. Nearby M3 holes can sit under the corner covers. The example shows the front silhouette before fillets.
+
+The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-length cylinders, the flat seats, grid clearance, export validity and rejection of oversized covers and undersized grids. CAD requires cadquery-ocp and trimesh. The catalogue build also checks the saved driver model. Test the print, fasteners and tool physically.

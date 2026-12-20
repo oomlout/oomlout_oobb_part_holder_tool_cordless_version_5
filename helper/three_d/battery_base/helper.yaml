@@ -1,0 +1,36 @@
+title: Inverted battery base sleeve
+use: Hang a cordless tool by the flared casing at its battery opening.
+avoid: the handle is as wide as the base or a positive latch is required.
+result: Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.
+inputs:
+  width: {type: integer, min: 3, unit: grid, description: Plate columns.}
+  height: {type: integer, min: 3, unit: grid, description: Plate rows.}
+  depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
+  plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
+  pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
+  edge_reduction_mm: {type: number, min: 0, unit: mm, description: Total reduction per axis.}
+  corner_radius_mm: {type: number, min: 0.1, unit: mm, description: Plan corner radius.}
+  edge_radius_mm: {type: number, min: 0.1, unit: mm, description: Body fillet.}
+  m6_radius_mm: {type: number, min: 0.1, unit: mm, description: Large bore radius.}
+  m3_radius_mm: {type: number, min: 0.1, unit: mm, description: Small bore radius.}
+  m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
+  m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
+  slot_mm: {type: number, min: 1, unit: mm, description: Free gap between shelves for the grip.}
+  min_shoe_mm: {type: number, min: 1, unit: mm, description: Narrowest base across the exterior.}
+  max_shoe_mm: {type: number, min: 1, unit: mm, description: Widest base across the exterior.}
+  side_clearance_mm: {type: number, min: 0.1, unit: mm, description: Gap at each side of the widest base.}
+  cover_diameter_mm: {type: number, min: 1, unit: mm, description: Flat screw cover diameter.}
+  roof_mm: {type: number, min: 1, unit: mm, description: Material above the opening.}
+  seat_y_mm: {type: number, unit: mm, description: Inner shelf height from grid centre.}
+  seat_rise_mm: {type: number, min: 0, unit: mm, description: Rise across the shelf toward the side wall.}
+  stop_rise_mm: {type: number, min: 0, unit: mm, description: Height and run of the optional front ramp.}
+  stop_land_mm: {type: number, min: 0, unit: mm, description: Flat at the top of each optional stop.}
+  seat_pitch_deg: {type: number, min: 0, max: 15, default: 0, unit: deg, description: Forward rise for a short open sleeve.}
+match:
+  fields:
+    style: [battery_base]
+    oobb_type: [holder_tool_cordless]
+dependencies:
+  - helper/three_d/battery_base/solid.py
+  - helper/three_d/holder_grid.py
+  - helper/three_d/holder_solid.py

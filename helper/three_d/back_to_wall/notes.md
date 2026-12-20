@@ -1,0 +1,3 @@
+Use the motor width at the bearing surface, the largest width passing through the slot and clearance per side. The axis and the two rail heights use the centre of the mounting face as the origin. The two radial allowances control the conical cut at the plate and mouth. Check the narrowest cross section and the driver model before printing.
+
+The preview shows the front profile before edge rounds. Local checks cover mirrored hole sites, the four corner mounts, invalid envelopes and an alternate-size solid exported to STEP and STL. The build uses cadquery-ocp and trimesh. Physical load and fit remain unverified.

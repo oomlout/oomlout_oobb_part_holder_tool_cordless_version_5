@@ -1,0 +1,34 @@
+title: Back-to-wall motor cradle
+use: Size two tapered motor seats and select accessible OOBB mounting sites.
+avoid: the tool has no shoulder wider than its neck or needs a positive latch.
+result: Millimetre geometry plan and through-hole centres for the Open Cascade builder.
+inputs:
+  width: {type: integer, min: 3, unit: grid, description: Plate columns.}
+  height: {type: integer, min: 3, unit: grid, description: Plate rows.}
+  depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
+  plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
+  pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
+  edge_reduction_mm: {type: number, min: 0, unit: mm, description: Total reduction per axis.}
+  corner_radius_mm: {type: number, min: 0.1, unit: mm, description: Plan corner radius.}
+  edge_radius_mm: {type: number, min: 0.1, unit: mm, description: Body fillet.}
+  m6_radius_mm: {type: number, min: 0.1, unit: mm, description: Large bore radius.}
+  m3_radius_mm: {type: number, min: 0.1, unit: mm, description: Small bore radius.}
+  m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
+  m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
+  head_diameter_mm: {type: number, min: 1, unit: mm, description: Motor diameter.}
+  neck_width_mm: {type: number, min: 1, unit: mm, description: Widest neck feature.}
+  neck_clearance_mm: {type: number, min: 0.1, unit: mm, description: Additional space per side.}
+  rail_outer_mm: {type: number, min: 1, unit: mm, description: Outer face from centre.}
+  rail_bottom_mm: {type: number, unit: mm, description: Lower rail face.}
+  rail_top_mm: {type: number, unit: mm, description: Upper rail face below axis.}
+  axis_y_mm: {type: number, unit: mm, description: Motor seat axis above plate centre.}
+  root_allowance_mm: {type: number, min: 0, unit: mm, description: Added radial room at base.}
+  tip_allowance_mm: {type: number, min: 0, unit: mm, description: Added radial room at mouth.}
+match:
+  fields:
+    style: [back_to_wall]
+    oobb_type: [holder_tool_cordless]
+dependencies:
+  - helper/three_d/back_to_wall/solid.py
+  - helper/three_d/holder_grid.py
+  - helper/three_d/holder_solid.py

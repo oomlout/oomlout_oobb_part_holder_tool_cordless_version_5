@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back-to-wall motor cradle · OOBB cordless tool holders</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(115deg,#ffd6e0,#ffecd2 18%,#fff9c4 33%,#c8f7dc 49%,#c4f1f9 64%,#c3e0ff 78%,#e5d4ff 92%,#ffc8dd) fixed;color:#2d3748;font:16px/1.55 Inter,"Segoe UI",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 4vw 80px}
+h1,h2,h3{font-family:Poppins,"Segoe UI",sans-serif;line-height:1.15;letter-spacing:-.035em;margin:.3em 0 .6em}h1{font-size:clamp(2.2rem,5vw,3.7rem)}h2{font-size:1.55rem}
+header,article,.bar,section{background:#ffffffdc;border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px #33457610;overflow-wrap:anywhere}
+header{padding:clamp(22px,3vw,38px);margin:16px 0}header p{max-width:60rem; font-size:1.12rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px}
+.bar,nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.bar{margin:18px 0;padding:14px 20px}
+a{color:#4f409f;text-underline-offset:4px;font-weight:650}
+button,input,select{min-width:0;max-width:100%;border:1px solid #c8c9de;background:white;padding:10px 16px;color:inherit;font:inherit;border-radius:14px}input{flex:1 1 235px}button{cursor:pointer}button:hover,button.active{color:white;background:#5743b2}
+small,.pill{font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#5743b2}.pill{float:right;padding:4px 10px;border-radius:20px;background:#ffecd2;color:#843f00}.Verified{background:#c8f7dc;color:#165d44}
+section{margin:16px 0}article{display:flex;flex-direction:column;gap:12px;min-width:0}article p,article h2{margin:0}article .links{margin-top:auto}img,.missing{width:100%;object-fit:contain;height:180px;background:white;border-radius:16px;padding:8px}.missing{display:grid;place-items:center}section img{height:320px}
+pre,code{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:18px;border-radius:14px;background:#f4f4ff}summary{cursor:pointer;color:#493b93;font-weight:600}li{margin:5px 0}
+[hidden]{display:none!important}#count{margin-left:auto}nav{padding:0 4px}.brand{font-weight:800;letter-spacing:.06em;color:#5140a9;margin-right:auto}
+@media(max-width:600px){main{padding:14px}article,section{padding:16px}button{padding:8px 10px}}
+@media(prefers-contrast:more){article,header,section,.bar{background:white;border-color:#2d3748}}
+
+header h1{margin:.14em 0 .22em}article h2 a,.brand{text-decoration:none}a:hover{text-decoration:underline}
+.location{display:block;margin:.45rem 0;overflow-wrap:anywhere;font-size:.87rem}.location code{white-space:normal}
+</style>
+<main><nav><a class="brand" href="../../documentation.html">OOBB cordless tool holders / Helpers</a>
+<a href="../../documentation.md">AI index</a> <a href="../../documentation.json">JSON</a>
+<a href="../../AGENTS.md">Agent guide</a></nav><header><span class="pill Verified">Verified</span><small>three d</small><h1>Back-to-wall motor cradle</h1><p>Size two tapered motor seats and select accessible OOBB mounting sites.</p><p>Avoid when the tool has no shoulder wider than its neck or needs a positive latch.</p>
+<strong>Source files relative to the project root</strong><a class="location" href="working.py"><code>helper/three_d/back_to_wall/working.py</code></a><a class="location" href="solid.py"><code>helper/three_d/back_to_wall/solid.py</code></a><details><summary>Shared files relative to the project root</summary><a class="location" href="../../../helper/three_d/back_to_wall/solid.py"><code>helper/three_d/back_to_wall/solid.py</code></a><a class="location" href="../../../helper/three_d/holder_grid.py"><code>helper/three_d/holder_grid.py</code></a><a class="location" href="../../../helper/three_d/holder_solid.py"><code>helper/three_d/holder_solid.py</code></a></details></header>
+<nav class="bar"><a href="working.py">Source</a><a href="test_working.py">Tests</a>
+<a href="helper.yaml">Definition</a><a href="reference.md">Markdown</a><button data-copy>Copy for AI</button><pre hidden># three_d/back_to_wall
+
+Size two tapered motor seats and select accessible OOBB mounting sites.
+
+Avoid when the tool has no shoulder wider than its neck or needs a positive latch.
+
+## Source files relative to the project root
+
+- [`helper/three_d/back_to_wall/working.py`](working.py)
+- [`helper/three_d/back_to_wall/solid.py`](solid.py)
+
+## Run from the repository root
+
+```sh
+python action_helper.py example three_d/back_to_wall
+python action_helper.py test three_d/back_to_wall
+python action_helper.py docs three_d/back_to_wall
+```
+
+## Example input
+
+```yaml
+width: 7
+height: 5
+depth: 75
+plate_mm: 6
+pitch_mm: 15
+edge_reduction_mm: 1
+corner_radius_mm: 7
+edge_radius_mm: 1.5
+m6_radius_mm: 3.25
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m3_head_radius_mm: 3
+head_diameter_mm: 60
+neck_width_mm: 38
+neck_clearance_mm: 2
+rail_outer_mm: 38
+rail_bottom_mm: -23
+rail_top_mm: 2
+axis_y_mm: 11
+root_allowance_mm: 4
+tip_allowance_mm: 2
+```
+
+## Expected result
+
+Millimetre geometry plan and through-hole centres for the Open Cascade builder.
+
+## Parameters
+
+- width (integer, grid, required, min 3) Plate columns.
+- height (integer, grid, required, min 3) Plate rows.
+- depth (number, mm, required, min 1) Overall projection from wall.
+- plate_mm (number, mm, required, min 1) Back thickness.
+- pitch_mm (number, mm, required, min 1) Full pitch.
+- edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.
+- corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.
+- edge_radius_mm (number, mm, required, min 0.1) Body fillet.
+- m6_radius_mm (number, mm, required, min 0.1) Large bore radius.
+- m3_radius_mm (number, mm, required, min 0.1) Small bore radius.
+- m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.
+- m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.
+- head_diameter_mm (number, mm, required, min 1) Motor diameter.
+- neck_width_mm (number, mm, required, min 1) Widest neck feature.
+- neck_clearance_mm (number, mm, required, min 0.1) Additional space per side.
+- rail_outer_mm (number, mm, required, min 1) Outer face from centre.
+- rail_bottom_mm (number, mm, required) Lower rail face.
+- rail_top_mm (number, mm, required) Upper rail face below axis.
+- axis_y_mm (number, mm, required) Motor seat axis above plate centre.
+- root_allowance_mm (number, mm, required, min 0) Added radial room at base.
+- tip_allowance_mm (number, mm, required, min 0) Added radial room at mouth.
+
+## Selection
+
+```json
+{&quot;fields&quot;: {&quot;oobb_type&quot;: [&quot;holder_tool_cordless&quot;], &quot;style&quot;: [&quot;back_to_wall&quot;]}}
+```
+
+## Verification
+
+Verified · [Tests](test_working.py) · [Source](working.py) · [Metadata](helper.yaml) · [Usage](usage.md)
+
+Use the motor width at the bearing surface, the largest width passing through the slot and clearance per side. The axis and the two rail heights use the centre of the mounting face as the origin. The two radial allowances control the conical cut at the plate and mouth. Check the narrowest cross section and the driver model before printing.
+
+The preview shows the front profile before edge rounds. Local checks cover mirrored hole sites, the four corner mounts, invalid envelopes and an alternate-size solid exported to STEP and STL. The build uses cadquery-ocp and trimesh. Physical load and fit remain unverified.
+
+## Local dependencies
+
+- [`helper/three_d/back_to_wall/solid.py`](../../../helper/three_d/back_to_wall/solid.py)
+- [`helper/three_d/holder_grid.py`](../../../helper/three_d/holder_grid.py)
+- [`helper/three_d/holder_solid.py`](../../../helper/three_d/holder_solid.py)
+</pre></nav>
+<section><h2>Examples</h2><div class="grid"><a href="examples/01_typical/input.yaml"><img loading="lazy" alt="Back-to-wall motor cradle" src="examples/01_typical/preview.svg">examples/01_typical/input.yaml</a></div><p>Millimetre geometry plan and through-hole centres for the Open Cascade builder.</p>
+<pre>python action_helper.py example three_d/back_to_wall
+python action_helper.py test three_d/back_to_wall</pre></section>
+<section><h2>Parameters</h2><ul><li>width (integer, grid, required, min 3) Plate columns.</li><li>height (integer, grid, required, min 3) Plate rows.</li><li>depth (number, mm, required, min 1) Overall projection from wall.</li><li>plate_mm (number, mm, required, min 1) Back thickness.</li><li>pitch_mm (number, mm, required, min 1) Full pitch.</li><li>edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.</li><li>corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.</li><li>edge_radius_mm (number, mm, required, min 0.1) Body fillet.</li><li>m6_radius_mm (number, mm, required, min 0.1) Large bore radius.</li><li>m3_radius_mm (number, mm, required, min 0.1) Small bore radius.</li><li>m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.</li><li>m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.</li><li>head_diameter_mm (number, mm, required, min 1) Motor diameter.</li><li>neck_width_mm (number, mm, required, min 1) Widest neck feature.</li><li>neck_clearance_mm (number, mm, required, min 0.1) Additional space per side.</li><li>rail_outer_mm (number, mm, required, min 1) Outer face from centre.</li><li>rail_bottom_mm (number, mm, required) Lower rail face.</li><li>rail_top_mm (number, mm, required) Upper rail face below axis.</li><li>axis_y_mm (number, mm, required) Motor seat axis above plate centre.</li><li>root_allowance_mm (number, mm, required, min 0) Added radial room at base.</li><li>tip_allowance_mm (number, mm, required, min 0) Added radial room at mouth.</li></ul><h2>Verification</h2><p>Use the motor width at the bearing surface, the largest width passing through the slot and clearance per side. The axis and the two rail heights use the centre of the mounting face as the origin. The two radial allowances control the conical cut at the plate and mouth. Check the narrowest cross section and the driver model before printing.
+
+The preview shows the front profile before edge rounds. Local checks cover mirrored hole sites, the four corner mounts, invalid envelopes and an alternate-size solid exported to STEP and STL. The build uses cadquery-ocp and trimesh. Physical load and fit remain unverified.</p></section>
+<section id="usage"><h2>Used by</h2><details><summary>0 matches</summary><ul></ul></details></section></main><script>const cards = Array.from(document.querySelectorAll('article'));
+const buttons = document.querySelectorAll('[data-mode]');
+let mode = "Helpers";
+function filter(){
+  const terms = document.querySelector('#find').value.toLowerCase().trim().split(/\s+/);
+  const category = document.querySelector('#category').value;
+  let count = 0;
+  for(const card of cards){
+    card.hidden = (category && card.dataset.category !== category) ||
+                  !terms.every(w => card.dataset.text.includes(w));
+    if(!card.hidden) count++;
+    for(const pane of card.querySelectorAll('[data-pane]')){
+      pane.hidden = !pane.dataset.pane.split(' ').includes(mode);
+    }
+  }
+  document.querySelector('#count').textContent = count + " of " + cards.length;
+}
+if(document.querySelector('#find')){
+  for(const button of buttons) button.onclick = () => {
+    mode = button.dataset.mode;
+    for(const other of buttons){
+      other.classList.toggle('active', other === button);
+      other.setAttribute('aria-pressed', String(other === button));
+    }
+    filter();
+  };
+  document.querySelector('#find').oninput = filter;
+  document.querySelector('#category').onchange = filter;
+  filter();
+}
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick = async () => {
+    const source = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      source.hidden = false;
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      button.textContent = 'Selected · press Ctrl+C';
+    }
+  };
+}
+</script></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inverted battery base sleeve · OOBB cordless tool holders</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(115deg,#ffd6e0,#ffecd2 18%,#fff9c4 33%,#c8f7dc 49%,#c4f1f9 64%,#c3e0ff 78%,#e5d4ff 92%,#ffc8dd) fixed;color:#2d3748;font:16px/1.55 Inter,"Segoe UI",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 4vw 80px}
+h1,h2,h3{font-family:Poppins,"Segoe UI",sans-serif;line-height:1.15;letter-spacing:-.035em;margin:.3em 0 .6em}h1{font-size:clamp(2.2rem,5vw,3.7rem)}h2{font-size:1.55rem}
+header,article,.bar,section{background:#ffffffdc;border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px #33457610;overflow-wrap:anywhere}
+header{padding:clamp(22px,3vw,38px);margin:16px 0}header p{max-width:60rem; font-size:1.12rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px}
+.bar,nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.bar{margin:18px 0;padding:14px 20px}
+a{color:#4f409f;text-underline-offset:4px;font-weight:650}
+button,input,select{min-width:0;max-width:100%;border:1px solid #c8c9de;background:white;padding:10px 16px;color:inherit;font:inherit;border-radius:14px}input{flex:1 1 235px}button{cursor:pointer}button:hover,button.active{color:white;background:#5743b2}
+small,.pill{font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#5743b2}.pill{float:right;padding:4px 10px;border-radius:20px;background:#ffecd2;color:#843f00}.Verified{background:#c8f7dc;color:#165d44}
+section{margin:16px 0}article{display:flex;flex-direction:column;gap:12px;min-width:0}article p,article h2{margin:0}article .links{margin-top:auto}img,.missing{width:100%;object-fit:contain;height:180px;background:white;border-radius:16px;padding:8px}.missing{display:grid;place-items:center}section img{height:320px}
+pre,code{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:18px;border-radius:14px;background:#f4f4ff}summary{cursor:pointer;color:#493b93;font-weight:600}li{margin:5px 0}
+[hidden]{display:none!important}#count{margin-left:auto}nav{padding:0 4px}.brand{font-weight:800;letter-spacing:.06em;color:#5140a9;margin-right:auto}
+@media(max-width:600px){main{padding:14px}article,section{padding:16px}button{padding:8px 10px}}
+@media(prefers-contrast:more){article,header,section,.bar{background:white;border-color:#2d3748}}
+
+header h1{margin:.14em 0 .22em}article h2 a,.brand{text-decoration:none}a:hover{text-decoration:underline}
+.location{display:block;margin:.45rem 0;overflow-wrap:anywhere;font-size:.87rem}.location code{white-space:normal}
+</style>
+<main><nav><a class="brand" href="../../documentation.html">OOBB cordless tool holders / Helpers</a>
+<a href="../../documentation.md">AI index</a> <a href="../../documentation.json">JSON</a>
+<a href="../../AGENTS.md">Agent guide</a></nav><header><span class="pill Verified">Verified</span><small>three d</small><h1>Inverted battery base sleeve</h1><p>Hang a cordless tool by the flared casing at its battery opening.</p><p>Avoid when the handle is as wide as the base or a positive latch is required.</p>
+<strong>Source files relative to the project root</strong><a class="location" href="working.py"><code>helper/three_d/battery_base/working.py</code></a><a class="location" href="solid.py"><code>helper/three_d/battery_base/solid.py</code></a><details><summary>Shared files relative to the project root</summary><a class="location" href="../../../helper/three_d/battery_base/solid.py"><code>helper/three_d/battery_base/solid.py</code></a><a class="location" href="../../../helper/three_d/holder_grid.py"><code>helper/three_d/holder_grid.py</code></a><a class="location" href="../../../helper/three_d/holder_solid.py"><code>helper/three_d/holder_solid.py</code></a></details></header>
+<nav class="bar"><a href="working.py">Source</a><a href="test_working.py">Tests</a>
+<a href="helper.yaml">Definition</a><a href="reference.md">Markdown</a><button data-copy>Copy for AI</button><pre hidden># three_d/battery_base
+
+Hang a cordless tool by the flared casing at its battery opening.
+
+Avoid when the handle is as wide as the base or a positive latch is required.
+
+## Source files relative to the project root
+
+- [`helper/three_d/battery_base/working.py`](working.py)
+- [`helper/three_d/battery_base/solid.py`](solid.py)
+
+## Run from the repository root
+
+```sh
+python action_helper.py example three_d/battery_base
+python action_helper.py test three_d/battery_base
+python action_helper.py docs three_d/battery_base
+```
+
+## Example input
+
+```yaml
+width: 8
+height: 5
+depth: 115
+plate_mm: 6
+pitch_mm: 15
+edge_reduction_mm: 1
+corner_radius_mm: 7
+edge_radius_mm: 1.5
+m6_radius_mm: 3.25
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m3_head_radius_mm: 3
+slot_mm: 50
+min_shoe_mm: 65
+max_shoe_mm: 77
+side_clearance_mm: 1.5
+cover_diameter_mm: 14
+roof_mm: 6
+seat_y_mm: -18
+seat_rise_mm: 9
+stop_rise_mm: 9
+stop_land_mm: 6
+```
+
+## Expected result
+
+Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.
+
+## Parameters
+
+- width (integer, grid, required, min 3) Plate columns.
+- height (integer, grid, required, min 3) Plate rows.
+- depth (number, mm, required, min 1) Overall projection from wall.
+- plate_mm (number, mm, required, min 1) Back thickness.
+- pitch_mm (number, mm, required, min 1) Full pitch.
+- edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.
+- corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.
+- edge_radius_mm (number, mm, required, min 0.1) Body fillet.
+- m6_radius_mm (number, mm, required, min 0.1) Large bore radius.
+- m3_radius_mm (number, mm, required, min 0.1) Small bore radius.
+- m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.
+- m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.
+- slot_mm (number, mm, required, min 1) Free gap between shelves for the grip.
+- min_shoe_mm (number, mm, required, min 1) Narrowest base across the exterior.
+- max_shoe_mm (number, mm, required, min 1) Widest base across the exterior.
+- side_clearance_mm (number, mm, required, min 0.1) Gap at each side of the widest base.
+- cover_diameter_mm (number, mm, required, min 1) Flat screw cover diameter.
+- roof_mm (number, mm, required, min 1) Material above the opening.
+- seat_y_mm (number, mm, required) Inner shelf height from grid centre.
+- seat_rise_mm (number, mm, required, min 0) Rise across the shelf toward the side wall.
+- stop_rise_mm (number, mm, required, min 0) Height and run of the optional front ramp.
+- stop_land_mm (number, mm, required, min 0) Flat at the top of each optional stop.
+- seat_pitch_deg (number, deg, default 0, min 0, max 15) Forward rise for a short open sleeve.
+
+## Selection
+
+```json
+{&quot;fields&quot;: {&quot;oobb_type&quot;: [&quot;holder_tool_cordless&quot;], &quot;style&quot;: [&quot;battery_base&quot;]}}
+```
+
+## Verification
+
+Verified · [Tests](test_working.py) · [Source](working.py) · [Metadata](helper.yaml) · [Usage](usage.md)
+
+The front view shows the closed roof, internal shelves and open grip slot before fillets. Check clearance above the raised tool as well as the shelf overlap below the base. The long corner screws must span the entire sleeve plus the engagement required by the mounting hardware. Keep the casing clear of the roof and screw heads during insertion.
+
+Use the continuous pitch for a short holder with overhanging shoes. Set both stop dimensions to zero in this case. Long versions can instead use front stops and zero pitch. The full-depth grid is limited by actual wall and fillet clearance. Covers can hide adjacent M3 holes.
+
+The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-depth mounts, pitch, roof and side walls, invalid dimensions and an alternate-size watertight export. Make All checks front insertion and contact on the saved bare-tool models. CAD and ray tests require cadquery-ocp, trimesh, NumPy and rtree. Check fit and load capacity physically.
+
+## Local dependencies
+
+- [`helper/three_d/battery_base/solid.py`](../../../helper/three_d/battery_base/solid.py)
+- [`helper/three_d/holder_grid.py`](../../../helper/three_d/holder_grid.py)
+- [`helper/three_d/holder_solid.py`](../../../helper/three_d/holder_solid.py)
+</pre></nav>
+<section><h2>Examples</h2><div class="grid"><a href="examples/01_typical/input.yaml"><img loading="lazy" alt="Inverted battery base sleeve" src="examples/01_typical/preview.svg">examples/01_typical/input.yaml</a></div><p>Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.</p>
+<pre>python action_helper.py example three_d/battery_base
+python action_helper.py test three_d/battery_base</pre></section>
+<section><h2>Parameters</h2><ul><li>width (integer, grid, required, min 3) Plate columns.</li><li>height (integer, grid, required, min 3) Plate rows.</li><li>depth (number, mm, required, min 1) Overall projection from wall.</li><li>plate_mm (number, mm, required, min 1) Back thickness.</li><li>pitch_mm (number, mm, required, min 1) Full pitch.</li><li>edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.</li><li>corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.</li><li>edge_radius_mm (number, mm, required, min 0.1) Body fillet.</li><li>m6_radius_mm (number, mm, required, min 0.1) Large bore radius.</li><li>m3_radius_mm (number, mm, required, min 0.1) Small bore radius.</li><li>m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.</li><li>m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.</li><li>slot_mm (number, mm, required, min 1) Free gap between shelves for the grip.</li><li>min_shoe_mm (number, mm, required, min 1) Narrowest base across the exterior.</li><li>max_shoe_mm (number, mm, required, min 1) Widest base across the exterior.</li><li>side_clearance_mm (number, mm, required, min 0.1) Gap at each side of the widest base.</li><li>cover_diameter_mm (number, mm, required, min 1) Flat screw cover diameter.</li><li>roof_mm (number, mm, required, min 1) Material above the opening.</li><li>seat_y_mm (number, mm, required) Inner shelf height from grid centre.</li><li>seat_rise_mm (number, mm, required, min 0) Rise across the shelf toward the side wall.</li><li>stop_rise_mm (number, mm, required, min 0) Height and run of the optional front ramp.</li><li>stop_land_mm (number, mm, required, min 0) Flat at the top of each optional stop.</li><li>seat_pitch_deg (number, deg, default 0, min 0, max 15) Forward rise for a short open sleeve.</li></ul><h2>Verification</h2><p>The front view shows the closed roof, internal shelves and open grip slot before fillets. Check clearance above the raised tool as well as the shelf overlap below the base. The long corner screws must span the entire sleeve plus the engagement required by the mounting hardware. Keep the casing clear of the roof and screw heads during insertion.
+
+Use the continuous pitch for a short holder with overhanging shoes. Set both stop dimensions to zero in this case. Long versions can instead use front stops and zero pitch. The full-depth grid is limited by actual wall and fillet clearance. Covers can hide adjacent M3 holes.
+
+The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-depth mounts, pitch, roof and side walls, invalid dimensions and an alternate-size watertight export. Make All checks front insertion and contact on the saved bare-tool models. CAD and ray tests require cadquery-ocp, trimesh, NumPy and rtree. Check fit and load capacity physically.</p></section>
+<section id="usage"><h2>Used by</h2><details><summary>1 matches</summary><ul><li>oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr</li></ul></details></section></main><script>const cards = Array.from(document.querySelectorAll('article'));
+const buttons = document.querySelectorAll('[data-mode]');
+let mode = "Helpers";
+function filter(){
+  const terms = document.querySelector('#find').value.toLowerCase().trim().split(/\s+/);
+  const category = document.querySelector('#category').value;
+  let count = 0;
+  for(const card of cards){
+    card.hidden = (category && card.dataset.category !== category) ||
+                  !terms.every(w => card.dataset.text.includes(w));
+    if(!card.hidden) count++;
+    for(const pane of card.querySelectorAll('[data-pane]')){
+      pane.hidden = !pane.dataset.pane.split(' ').includes(mode);
+    }
+  }
+  document.querySelector('#count').textContent = count + " of " + cards.length;
+}
+if(document.querySelector('#find')){
+  for(const button of buttons) button.onclick = () => {
+    mode = button.dataset.mode;
+    for(const other of buttons){
+      other.classList.toggle('active', other === button);
+      other.setAttribute('aria-pressed', String(other === button));
+    }
+    filter();
+  };
+  document.querySelector('#find').oninput = filter;
+  document.querySelector('#category').onchange = filter;
+  filter();
+}
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick = async () => {
+    const source = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      source.hidden = false;
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      button.textContent = 'Selected · press Ctrl+C';
+    }
+  };
+}
+</script></html>

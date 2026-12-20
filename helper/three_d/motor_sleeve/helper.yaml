@@ -1,0 +1,32 @@
+title: Wraparound motor sleeve
+use: Enclose a motor with an open handle slot and four through mounts.
+avoid: the head cannot enter a closed top opening.
+result: Millimetre sleeve, screw cover clearances and wall grid plan.
+inputs:
+  width: {type: integer, min: 3, unit: grid, description: Plate columns.}
+  height: {type: integer, min: 3, unit: grid, description: Plate rows.}
+  depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
+  plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
+  pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
+  edge_reduction_mm: {type: number, min: 0, unit: mm, description: Total reduction per axis.}
+  corner_radius_mm: {type: number, min: 0.1, unit: mm, description: Plan corner radius.}
+  edge_radius_mm: {type: number, min: 0.1, unit: mm, description: Body fillet.}
+  m6_radius_mm: {type: number, min: 0.1, unit: mm, description: Large bore radius.}
+  m3_radius_mm: {type: number, min: 0.1, unit: mm, description: Small bore radius.}
+  m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
+  m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
+  head_diameter_mm: {type: number, min: 1, unit: mm, description: Motor diameter.}
+  neck_width_mm: {type: number, min: 1, unit: mm, description: Widest neck feature.}
+  neck_clearance_mm: {type: number, min: 0.1, unit: mm, description: Additional space per side.}
+  lift_room_mm: {type: number, min: 1, unit: mm, description: Separation of the lower and upper arc centres.}
+  cover_diameter_mm: {type: number, min: 1, unit: mm, description: Clear flat diameter on front around each corner bore.}
+  axis_y_mm: {type: number, unit: mm, description: Motor seat axis above plate centre.}
+  root_allowance_mm: {type: number, min: 0, unit: mm, description: Added radial room at base.}
+  tip_allowance_mm: {type: number, min: 0, unit: mm, description: Added radial room at mouth.}
+match:
+  fields:
+    sleeve_style: [wraparound]
+dependencies:
+  - helper/three_d/motor_sleeve/solid.py
+  - helper/three_d/holder_grid.py
+  - helper/three_d/holder_solid.py
