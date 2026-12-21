@@ -48,6 +48,17 @@ design_basis:
   verified_layout: The 96 mm paths include 6 M6 and 8 M3 bores, with 4 M6 and 13 M3 through the back only.
   support_check: The contact probe on both sides extends across the geometric length midpoint for all twelve models. The longest packs have a midpoint 79 mm from the wall and modelled bearing out to about 95 mm. This does not locate the mass centre or establish resistance to tipping.
   connector: OOMP Tools battery_pack/slide.py estimates a 60 mm plastic deck, 52 mm flange, 56 mm release hood and centred terminal block. The 54.4 mm open slot widens at the wall to 59 mm for the hood. No mating contacts, rail lock or preload. Keep the pack centred.
+  lip_study:
+    basis: All twelve OOMP pack references share an estimated slide. Distances are from the wall with the release end at Z 10 mm. Verify the actual pack before relying on the stops.
+    guide_flange_end_z_mm: 83
+    terminal_bridge_end_z_mm: 93
+    terminal_fingers_end_z_mm: 103
+    deck_end_z_mm: 115
+    depths_tested_mm: [96, 105]
+    lip_start_z_mm: 84.5
+    lip_end_of_taper_z_mm: 88.5
+    lip_gap_mm: 46.4
+    result: Paired 4 mm inward ramps gave 2.8 mm nominal overlap per side on the 52 mm plastic flange. A 5 mm forward probe reached both flange ends only on all twelve models at either holder depth. The centred DCB182 first touched after about 3.9 mm of travel. Its 44 mm bridge had 1.2 mm clearance per side. The 105 mm option leaves only 2 mm beyond the terminal fingers for a transverse stop.
   evidence: OOMP Tools config/part_details/<id>/working.yaml and parts/<id>/three_d_model/working.glb. The models share one illustrative slide. Check these estimates against the actual cases. DCB182 overall dimensions vary across published sheets.
   measurement_tolerance_mm: null
 fit:

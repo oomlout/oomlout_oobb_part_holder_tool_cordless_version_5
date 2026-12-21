@@ -83,6 +83,26 @@ design_basis: &id002
     evidence: OOMP Tools config/part_details/<id>/working.yaml and parts/<id>/three_d_model/working.glb.
         The models share one illustrative slide. Check these estimates against the
         actual cases. DCB182 overall dimensions vary across published sheets.
+    lip_study:
+        basis: All twelve OOMP pack references share an estimated slide. Distances
+            are from the wall with the release end at Z 10 mm. Verify the actual pack
+            before relying on the stops.
+        deck_end_z_mm: 115
+        depths_tested_mm:
+        - 96
+        - 105
+        guide_flange_end_z_mm: 83
+        lip_end_of_taper_z_mm: 88.5
+        lip_gap_mm: 46.4
+        lip_start_z_mm: 84.5
+        result: Paired 4 mm inward ramps gave 2.8 mm nominal overlap per side on the
+            52 mm plastic flange. A 5 mm forward probe reached both flange ends only
+            on all twelve models at either holder depth. The centred DCB182 first
+            touched after about 3.9 mm of travel. Its 44 mm bridge had 1.2 mm clearance
+            per side. The 105 mm option leaves only 2 mm beyond the terminal fingers
+            for a transverse stop.
+        terminal_bridge_end_z_mm: 93
+        terminal_fingers_end_z_mm: 103
     measurement_tolerance_mm: null
     outline: OOBB v5 8 by 2, 119 by 29 mm with a 96 mm projection. Millimetres from
         the wall centre, X across, Y up, Z out. R7 corners and R1.5 exposed edges
