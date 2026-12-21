@@ -18,6 +18,12 @@ python -m pytest -q tests helper
 
 Make All runs population, OOMP materialisation, [holder export](working_holder.py), Blender, helper documentation and paired READMEs. The [sleeve](helper/three_d/motor_sleeve/reference.md) and [inverted cradle](helper/three_d/battery_base/reference.md) share their [OOBB grid](helper/three_d/holder_grid.py) and [Open Cascade exporter](helper/three_d/holder_solid.py). The STEP and STL use the same print clearances. The SCAD and SolidCraft switches are off for this recipe. For a geometry-only rebuild of an already materialised part, run `python working_holder.py`.
 
+## Loose batteries
+
+The [pack definition](config/part_details/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/working.yaml) selects [the open battery fork](helper/three_d/battery_pack/reference.md). The DCB182 supplies the main view through `primary_reference`. Add a GLB and a keyed record under `tool_references` to check another pack. Keep its OOMP ID, source hash, dimensions, evidence and expected plastic contact surfaces together. The release points toward the wall and the electrical side faces down.
+
+Check the outer shoulder ledges and the lower deck ledges separately. The datum is the modelled shoulder height. A pack-specific `seat_drop_mm` lets the case settle until it touches both ledges. The probe verifies support on both sides and rejects unexpected contacts. All twelve reference packs share an estimated slide profile. Physical checks still need to cover the deck width, release clearance, bearing overlap and balance of the longest pack.
+
 ## Sideways battery shoe
 
 The [FK-XBJ definition](config/part_details/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/working.yaml) reuses the battery base helper with level shelves. The offset slot centres the spindle under the shoe while leaving space for the switches. The two reliefs in each shelf clear the fasteners beneath the casing. Position them from the wall along Z. Check both seats, the sole-to-wall gap, and the lift needed to pass the front lips at the actual depth setting.

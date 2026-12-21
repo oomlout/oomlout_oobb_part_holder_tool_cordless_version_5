@@ -12,6 +12,13 @@ SOURCE = Path("config/part_details")
 TAXONOMY = tuple(taxonomy_key(level) for level in range(1, TAXONOMY_FIELD_COUNT + 1))
 
 
+def ordered_references(p):
+    """Keep the nominated pack on the main view and use stable suffixes for the rest."""
+    refs = p["tool_references"]
+    first = p.get("primary_reference", min(refs))
+    return [(first, refs[first])] + [(k, refs[k]) for k in sorted(refs) if k != first]
+
+
 def manual_part(option, index=None):
     """Convert a form or legacy option to a standalone definition."""
     part = dict(option)

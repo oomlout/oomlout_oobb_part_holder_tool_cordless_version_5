@@ -7,7 +7,7 @@ AI-generated reference, made primarily for reuse with AI tools. Check the detail
 
 Remove the battery and turn the tool upside down with the bit facing out. Slide the base in from the front and lower it onto the sloping shelves. The longer bases extend past the mouth. Lift slightly to remove.
 
-The wall face measures 119 × 74 mm on a 8 × 5 OOBB grid. The cradle projects 90 mm from the wall and has a 50 mm slot. The grid has 26 M6 and 78 M3 holes.
+The wall face measures 119 × 74 mm on the 8 × 5 OOBB grid. The cradle projects 90 mm from the wall and has a 50 mm slot. The grid has 26 M6 and 78 M3 holes.
 
 14 M6 and 32 M3 bores run the full 90 mm. The rest pass through the 6 mm back only. A 14 mm corner cover hides nearby M3 holes. Leave that cover off when using those holes.
 

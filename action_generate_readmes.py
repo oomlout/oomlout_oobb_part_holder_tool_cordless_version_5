@@ -66,7 +66,7 @@ def part_pages(folder, source, data):
         report = json.loads((folder/"geometry.json").read_text(encoding="utf-8"))
         w, h, d = report["size_mm"]
         counts = report["counts"]
-        human.append(f"The wall face measures {w:g} × {h:g} mm on a {data['width']} × {data['height']} OOBB grid. "
+        human.append(f"The wall face measures {w:g} × {h:g} mm on the {data['width']} × {data['height']} OOBB grid. "
                      f"The cradle projects {d} mm from the wall and has a {report['slot_mm']:g} mm slot. "
                      f"The grid has {counts['m6']} M6 and {counts['m3']} M3 holes.")
         if data.get("cover_diameter_mm"):
@@ -78,7 +78,8 @@ def part_pages(folder, source, data):
                          "Leave that cover off when using those holes.")
             tech.append(plain(data["design_basis"]["cover_seats"]))
         human.append("Print with the flat back on the bed. Use the four outer M6 corners for mounting. "
-                     "Check the fit and retention with your own tool before relying on the holder.")
+                     "Check the fit and retention with your own " +
+                     ("battery" if data.get("style") == "battery_pack" else "tool") + " before relying on the holder.")
         tech.append("Run `python action_make_all.py` at the repository root to repopulate the record, "
                     "rebuild the solid and regenerate the views. "
                     "[Hole centres and checks](geometry.json) use millimetres from the centre of the wall face.")
@@ -93,11 +94,23 @@ def part_pages(folder, source, data):
                 tech.append(f"Pulling the model forward {fit['forward_probe_mm']} mm at its seated height "
                             "brings the casing into both front lips. The ramps allow lift-out.")
         if "fits" in report:
-            human.append(f"The {data['max_shoe_mm']+2*data['side_clearance_mm']:g} mm guide spacing is for "
-                         f"bases measuring {data['min_shoe_mm']}–{data['max_shoe_mm']} mm across. "
-                         "The shape where the grip meets the base also matters. The following fits are digital trials.")
+            from part_details import ordered_references
+            if data.get("style") == "battery_pack":
+                primary = data["primary_reference"]
+                ref = data["tool_references"][primary]
+                rise = h/2 - data["seat_y_mm"]
+                human.append(f"Designed around the {ref['capacity_ah']} Ah {primary.upper()}. "
+                             f"The guides are {data['guide_width_mm']} mm apart and rise only {rise:g} mm above the ledges. "
+                             f"All {len(report['fits'])} pack models below share an estimated slide profile. "
+                             "These are digital fit checks. Confirm that the plastic bears on both ledges and the terminals stay clear.")
+                tech.append(plain(data["design_basis"]["trial"]))
+                tech.append(plain(data["design_basis"]["support_check"]))
+            else:
+                human.append(f"The {data['max_shoe_mm']+2*data['side_clearance_mm']:g} mm guide spacing is for "
+                             f"bases measuring {data['min_shoe_mm']}–{data['max_shoe_mm']} mm across. "
+                             "The shape where the grip meets the base also matters. The following fits are digital trials.")
             views = []
-            for i, (key, item) in enumerate(sorted(data["tool_references"].items())):
+            for i, (key, item) in enumerate(ordered_references(data)):
                 suffix = "_" + key if i else ""
                 views.append((key.upper(), f"three_d_model/render_loaded{suffix}.png"))
                 fit = report["fits"][key]

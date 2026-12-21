@@ -1,0 +1,34 @@
+title: Contacts-down battery holder
+use: Carry a loose slide battery on the plastic shoulders with its connector clear.
+avoid: a lock or a charging interface is needed.
+result: Open two-level fork, short side guides and an OOBB grid with four long corner mounts.
+inputs:
+  width: {type: integer, min: 3, unit: grid, description: Plate columns.}
+  height: {type: integer, min: 2, unit: grid, description: Plate rows.}
+  depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
+  plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
+  pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
+  edge_reduction_mm: {type: number, min: 0, unit: mm, description: Total reduction per axis.}
+  corner_radius_mm: {type: number, min: 0.1, unit: mm, description: Plan corner radius.}
+  edge_radius_mm: {type: number, min: 0.1, unit: mm, description: Body fillet.}
+  m6_radius_mm: {type: number, min: 0.1, unit: mm, description: Large bore radius.}
+  m3_radius_mm: {type: number, min: 0.1, unit: mm, description: Small bore radius.}
+  m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
+  m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
+  cover_diameter_mm: {type: number, min: 1, unit: mm, description: Diameter of the four corner lands.}
+  slot_mm: {type: number, min: 1, unit: mm, description: Open span between ledges for the slide.}
+  release_gap_mm: {type: number, min: 1, unit: mm, description: Wider opening around the release end.}
+  release_end_mm: {type: number, min: 1, unit: mm, description: Distance from wall to start of taper.}
+  transition_mm: {type: number, min: 1, unit: mm, description: Run of taper down to the slide opening.}
+  guide_width_mm: {type: number, min: 1, unit: mm, description: Inside spacing between the outer guides.}
+  seat_y_mm: {type: number, unit: mm, description: Height of the upper ledge from the grid centre.}
+  deck_width_mm: {type: number, min: 1, unit: mm, description: Distance between the feet of the two shoulder ramps.}
+  deck_drop_mm: {type: number, min: 0.1, unit: mm, description: Step under the outer shoulders with a 45 degree approach.}
+match:
+  fields:
+    style: [battery_pack]
+    oobb_type: [holder_tool_cordless]
+dependencies:
+  - helper/three_d/battery_pack/solid.py
+  - helper/three_d/holder_grid.py
+  - helper/three_d/holder_solid.py

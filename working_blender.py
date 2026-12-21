@@ -25,9 +25,10 @@ def main(**kwargs):
         details = part.get("oobb_details", {})
         if details.get("loaded_view"):
             from holder_fit import tool_pose
+            from part_details import ordered_references
             source = root / "config/part_details" / folder.name
-            refs = details.get("tool_references") or {"": details["tool_reference"]}
-            for index, (key, ref) in enumerate(sorted(refs.items())):
+            refs = ordered_references(details) if details.get("tool_references") else [("", details["tool_reference"])]
+            for index, (key, ref) in enumerate(refs):
                 path, position, angles = tool_pose(source, details, ref)
                 tool = instance(path=path, rotation_deg=angles, position_mm=position)
                 name = "render_loaded" if not index else f"render_loaded_{key}"

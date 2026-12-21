@@ -196,7 +196,8 @@
     "used_by": [
       "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
       "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
-      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
+      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
     ]
   },
   {
@@ -614,7 +615,8 @@
       "example_plate",
       "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
       "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
-      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
+      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
     ]
   },
   {
@@ -1190,6 +1192,169 @@
     "used_by": [
       "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
       "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
+    ]
+  },
+  {
+    "avoid": "a lock or a charging interface is needed.",
+    "dependencies": [
+      "helper/three_d/battery_pack/solid.py",
+      "helper/three_d/holder_grid.py",
+      "helper/three_d/holder_solid.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "corner_radius_mm": {
+        "description": "Plan corner radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "cover_diameter_mm": {
+        "description": "Diameter of the four corner lands.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "deck_drop_mm": {
+        "description": "Step under the outer shoulders with a 45 degree approach.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "deck_width_mm": {
+        "description": "Distance between the feet of the two shoulder ramps.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "depth": {
+        "description": "Overall projection from wall.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "edge_radius_mm": {
+        "description": "Body fillet.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "edge_reduction_mm": {
+        "description": "Total reduction per axis.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "guide_width_mm": {
+        "description": "Inside spacing between the outer guides.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "height": {
+        "description": "Plate rows.",
+        "min": 2,
+        "type": "integer",
+        "unit": "grid"
+      },
+      "m3_head_radius_mm": {
+        "description": "Small screw head clearance.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m3_radius_mm": {
+        "description": "Small bore radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m6_head_radius_mm": {
+        "description": "Large screw head clearance.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m6_radius_mm": {
+        "description": "Large bore radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "pitch_mm": {
+        "description": "Full pitch.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "plate_mm": {
+        "description": "Back thickness.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "release_end_mm": {
+        "description": "Distance from wall to start of taper.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "release_gap_mm": {
+        "description": "Wider opening around the release end.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "seat_y_mm": {
+        "description": "Height of the upper ledge from the grid centre.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "slot_mm": {
+        "description": "Open span between ledges for the slide.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "transition_mm": {
+        "description": "Run of taper down to the slide opening.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "width": {
+        "description": "Plate columns.",
+        "min": 3,
+        "type": "integer",
+        "unit": "grid"
+      }
+    },
+    "key": "three_d/battery_pack",
+    "match": {
+      "fields": {
+        "oobb_type": [
+          "holder_tool_cordless"
+        ],
+        "style": [
+          "battery_pack"
+        ]
+      }
+    },
+    "result": "Open two-level fork, short side guides and an OOBB grid with four long corner mounts.",
+    "sources": [
+      "helper/three_d/battery_pack/working.py",
+      "helper/three_d/battery_pack/solid.py"
+    ],
+    "status": "Verified",
+    "title": "Contacts-down battery holder",
+    "use": "Carry a loose slide battery on the plastic shoulders with its connector clear.",
+    "used_by": [
+      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
     ]
   },
   {

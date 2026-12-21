@@ -7,7 +7,7 @@ AI-generated reference, made primarily for reuse with AI tools. Check the detail
 
 Remove the battery and cutter. Hold the router upright with its speed dial facing out, switches to the left and sole down. Slide the empty shoe in from the front and lower it behind the lips. Lift 6.5 mm to remove.
 
-The wall face measures 149 × 74 mm on a 10 × 5 OOBB grid. The cradle projects 96 mm from the wall and has a 74 mm slot. The grid has 38 M6 and 87 M3 holes.
+The wall face measures 149 × 74 mm on the 10 × 5 OOBB grid. The cradle projects 96 mm from the wall and has a 74 mm slot. The grid has 38 M6 and 87 M3 holes.
 
 10 M6 and 8 M3 bores run the full 96 mm. The rest pass through the 6 mm back only. A 14 mm corner cover hides nearby M3 holes. Leave that cover off when using those holes.
 

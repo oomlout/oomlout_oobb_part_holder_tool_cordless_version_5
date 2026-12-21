@@ -1,0 +1,3 @@
+Set the guide spacing from the widest case. Position the outer ledge under the shoulder, and the lower ledge under the plastic alongside the slide. The slot must clear the flange while keeping enough plastic on each ledge. The release end points toward the wall and needs a wider opening. The transition to the narrow slot prints with the wall face down.
+
+The preview shows the front section and back mounting pattern. Tests check both ledge levels, the open path for the connector, the rear relief, all four corner mounts, rejected profiles and a watertight export. Make All checks each saved pack model against the rounded holder through insertion and seating. The common slide is approximate. Check stability, overhead clearance and actual bearing surfaces before use.
