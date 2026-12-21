@@ -4,6 +4,28 @@ To add a studio render, follow the [Blender part examples](../../BLENDER.md). Se
 
 Each part starts in `config/part_details/<oomp-id>/working.yaml`. Use **Add Item** in the web app or create the folder and file yourself. Make All discovers each file on every run.
 
+## Cordless holders
+
+Start with the closest existing holder, including its fit references. Keep one source folder per complete design. Join the nonempty taxonomy values with underscores for its folder name.
+
+| Taxonomy fields | Values |
+| --- | --- |
+| 1 to 5 | `oobb`, `part`, `holder`, `tool`, `cordless` |
+| 6 | The value of `style` |
+| 7 to 9 | Grid width, grid height and projection in mm, such as `6_width`, `6_height`, `75_depth`. Use `d` for a decimal point. |
+| 10 | Use `compact` for open-top alternatives to the full tool sleeves. |
+| 14 and 15 | Manufacturer and model or family |
+
+Keep the matching numeric `width`, `height` and `depth`, `oobb_type: holder_tool_cordless`, `printed_role: holder`, `run_scad: true` and `run_solidcraft: false`. Set the geometry and studio helpers in the YAML. Store measured clearances, sources, GLB hashes, loading pose and contact assumptions here. Use `tool_reference` for one tool or `tool_references` for a family. Record physical checks separately.
+
+[Populate](../../working_oomp_populate.py) assigns the permanent print index and checks the ID. Reuse the existing helper for a size or pose change. For a new shape, provide its clearance and mounting plan to [the common OOBB builder](../../holder_scad.py). Run `python working_oomp_populate.py`, inspect the populated `oobb_details`, then run `python action_make_all.py` and review the STL, plate, `geometry.json` and loaded views. See [production steps](../../README_AI.md#production-route).
+
+A model with a verified local GLB automatically gets standalone `assembly.scad` and `exploded.scad` demonstrations. Check that the model in each matches the fit pose and clears the loading path. Keep these separate from the printable files.
+
+For side-on drills and drivers set `style: side_on` and use `three_d/side_on`. Keep the two shelf levels, lip positions, spindle hook and clearance dimensions in the definition. Retest any change to the reference model.
+
+## Other project-base parts
+
 For example, save this mapping in `config/part_details/oobb_part_plate_3x3/working.yaml`.
 
 ```yaml

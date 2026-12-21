@@ -166,10 +166,18 @@ def write_exports(folder, rows, sources):
             shutil.copyfile(source, dest)
             if digest(source) != digest(dest):
                 raise ValueError(dest)
-        urls = row["links"]
-        text = f"""# {row['name']}
+        piece_readme(leaf, row)
+    (folder/"pieces.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+    return rows
 
-[Complete design and assembly](../) · Piece {row['index']} · Plate {row['plate']}
+
+def piece_readme(leaf, row):
+    urls = row["links"]
+    text = f"""# {row['name']}
+
+[Complete design and assembly](../) · [AI guide](README_AI.md) · Piece {row['index']} · Plate {row['plate']}
+
+> AI-generated CAD images and instructions. Errors possible.
 
 [<img src="3dpr.png" width="320" alt="{row['name']}">](3dpr.png)
 
@@ -178,11 +186,15 @@ def write_exports(folder, rows, sources):
 | Code | Short link |
 | --- | --- |
 """
-        for key, title in (("a", "Alpha (6 characters)"), ("bip", "BIP39 (4 words)"), ("md5", "MD5"), ("oomp", "OOMP")):
-            text += f"| {title} | [{urls[key].removeprefix('https://')}]({urls[key]}) |\n"
-        (leaf/"README.md").write_text(text, encoding="utf-8")
-    (folder/"pieces.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
-    return rows
+    for key, title in (("a", "Alpha (6 characters)"), ("bip", "BIP39 (4 words)"), ("md5", "MD5"), ("oomp", "OOMP")):
+        text += f"| {title} | [{urls[key].removeprefix('https://')}]({urls[key]}) |\n"
+    from action_generate_readmes import update
+    update(leaf/"README.md", text)
+    update(leaf/"README_AI.md", f"# {row['name']} · Piece {row['index']}\n\n"
+           f"[Piece folder](./) · [Design AI guide](../README_AI.md) · [Piece record](piece.yaml)\n\n"
+           f"Keep index `{row['index']}` on plate {row['plate']} and preserve the short link suffix. "
+           "Edit the parent definition and run `python action_make_all.py` at the repository root. "
+           "Compare the STL and SCAD hashes with [the parent report](../geometry.json).")
 
 
 def book_part(row, project_url):

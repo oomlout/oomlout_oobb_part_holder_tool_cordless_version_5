@@ -1,2 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+/parts/** -text whitespace=cr-at-eol
+/parts_source/** -text whitespace=cr-at-eol
+/navigation_oobb/** text eol=lf
+/navigation_oobb/**/*.stl binary
+/presentation/scenes/*.blend binary
+/presentation/scripts/workshop.py text eol=lf
+/working_workshop.py text eol=lf
+/config/workshop.yaml text eol=lf
+/parts/**/*.step binary

@@ -1,6 +1,6 @@
 # OOBB cordless tool holders helpers
 
-18 helpers · 5 categories · 18 verified · 7 records
+19 helpers · 5 categories · 19 verified · 14 records
 
 [Open gallery](documentation.html) · [Agent guide](AGENTS.md) · [Machine index](documentation.json)
 
@@ -14,7 +14,7 @@ Search with `python action_helper.py search keyword` or trace a record with `pyt
 
 - [blender/exploded](blender/exploded/reference.md) · [`helper/blender/exploded/working.py`](blender/exploded/working.py) · Verified · 0 matches · Separate assembly instances along their declared explode_mm offsets.
 - [blender/printed](blender/printed/reference.md) · [`helper/blender/printed/working.py`](blender/printed/working.py) · Verified · 0 matches · Show a printed STL on a transparent background.
-- [blender/studio](blender/studio/reference.md) · [`helper/blender/studio/working.py`](blender/studio/working.py) · Verified · 4 matches · Show the assembled model with a floor shadow.
+- [blender/studio](blender/studio/reference.md) · [`helper/blender/studio/working.py`](blender/studio/working.py) · Verified · 11 matches · Show the assembled model with a floor shadow.
 - [blender/top](blender/top/reference.md) · [`helper/blender/top/working.py`](blender/top/working.py) · Verified · 0 matches · Compare footprints from directly above.
 
 ## dimension
@@ -26,7 +26,7 @@ Search with `python action_helper.py search keyword` or trace a record with `pyt
 ## label
 
 - [label/drawer](label/drawer/reference.md) · [`helper/label/drawer/working.py`](label/drawer/working.py) · Verified · 2 matches · Print a drawer label at 38.1 × 25.4 mm or 76.2 × 50.8 mm with BIP39 and MD5-6.
-- [label/generic](label/generic/reference.md) · [`helper/label/generic/working.py`](label/generic/working.py) · Verified · 5 matches · Create a one-line identification label.
+- [label/generic](label/generic/reference.md) · [`helper/label/generic/working.py`](label/generic/working.py) · Verified · 12 matches · Create a one-line identification label.
 
 ## material
 
@@ -38,7 +38,8 @@ Search with `python action_helper.py search keyword` or trace a record with `pyt
 ## three_d
 
 - [three_d/back_to_wall](three_d/back_to_wall/reference.md) · [`helper/three_d/back_to_wall/working.py`](three_d/back_to_wall/working.py) · Verified · 0 matches · Size two tapered motor seats and select accessible OOBB mounting sites.
-- [three_d/battery_base](three_d/battery_base/reference.md) · [`helper/three_d/battery_base/working.py`](three_d/battery_base/working.py) · Verified · 2 matches · Hang a cordless tool by the flared casing at its battery opening.
+- [three_d/battery_base](three_d/battery_base/reference.md) · [`helper/three_d/battery_base/working.py`](three_d/battery_base/working.py) · Verified · 4 matches · Hang a cordless tool by the flared casing at its battery opening.
 - [three_d/battery_pack](three_d/battery_pack/reference.md) · [`helper/three_d/battery_pack/working.py`](three_d/battery_pack/working.py) · Verified · 1 matches · Carry a loose slide battery on the plastic shoulders with its connector clear.
-- [three_d/motor_sleeve](three_d/motor_sleeve/reference.md) · [`helper/three_d/motor_sleeve/working.py`](three_d/motor_sleeve/working.py) · Verified · 1 matches · Enclose a motor with an open handle slot and four through mounts.
+- [three_d/motor_sleeve](three_d/motor_sleeve/reference.md) · [`helper/three_d/motor_sleeve/working.py`](three_d/motor_sleeve/working.py) · Verified · 2 matches · Support the motor above a handle slot with optional lips and four through mounts.
 - [three_d/plate](three_d/plate/reference.md) · [`helper/three_d/plate/working.py`](three_d/plate/working.py) · Verified · 1 matches · Build eight vertices and six outward faces for a rectangular plate.
+- [three_d/side_on](three_d/side_on/reference.md) · [`helper/three_d/side_on/working.py`](three_d/side_on/working.py) · Verified · 4 matches · Hang a drill or driver parallel to the wall on two front-loading seats with retaining lips.

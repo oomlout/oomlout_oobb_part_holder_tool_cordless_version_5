@@ -46,12 +46,12 @@ stop_land_mm: 6
 
 ## Expected result
 
-Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.
+Millimetre plan for open or enclosed supports with level or sloping shelves, optional stops and four through mounts.
 
 ## Parameters
 
 - width (integer, grid, required, min 3) Plate columns.
-- height (integer, grid, required, min 3) Plate rows.
+- height (integer, grid, required, min 2) Plate rows.
 - depth (number, mm, required, min 1) Overall projection from wall.
 - plate_mm (number, mm, required, min 1) Back thickness.
 - pitch_mm (number, mm, required, min 1) Full pitch.
@@ -68,7 +68,7 @@ Millimetre plan for a wraparound shell with level or sloping shelves, optional s
 - max_shoe_mm (number, mm, required, min 1) Widest base across the exterior.
 - side_clearance_mm (number, mm, required, min 0.1) Gap at each side of the widest base.
 - cover_diameter_mm (number, mm, required, min 1) Flat screw cover diameter.
-- roof_mm (number, mm, required, min 1) Material above the opening.
+- roof_mm (number, mm, required, min 0) Material above the opening. Zero leaves the top open.
 - seat_y_mm (number, mm, required) Inner shelf height from grid centre.
 - seat_rise_mm (number, mm, required, min 0) Rise across the shelf toward the side wall.
 - stop_rise_mm (number, mm, required, min 0) Height and run of the optional front ramp.
@@ -95,6 +95,8 @@ Use the continuous pitch for a short holder with overhanging shoes. Set both sto
 For a flat shoe with an offset neck, shift the slot toward the neck and leave the guide opening centred. Level shelves accept transverse reliefs to clear fastener heads. Specify their centres in increasing order from the wall, the flat width and the depth. The ends ramp at 45 degrees. The front preview hides these grooves behind the stops. Ray tests measure the exported shelf, relief floors and lips on both sides.
 
 The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-depth mounts, pitch, roof and side walls, invalid dimensions and an alternate-size watertight export. Make All checks front insertion and contact on the saved bare-tool models. CAD and ray tests require cadquery-ocp, trimesh, NumPy and rtree. Check fit and load capacity physically.
+
+A roof thickness of zero opens the pocket through the top. Keep enough guide height above the outer shelf edge. Preserve the distance from the seat to the underside when reducing the height around the router collar. Move absolute shoe datums with the shelf.
 
 ## Local dependencies
 

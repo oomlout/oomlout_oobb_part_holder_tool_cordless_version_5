@@ -1,10 +1,10 @@
 title: Battery base sleeve
 use: Hang a cordless tool by the flared casing at its battery opening.
 avoid: the handle is as wide as the base or a positive latch is required.
-result: Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.
+result: Millimetre plan for open or enclosed supports with level or sloping shelves, optional stops and four through mounts.
 inputs:
   width: {type: integer, min: 3, unit: grid, description: Plate columns.}
-  height: {type: integer, min: 3, unit: grid, description: Plate rows.}
+  height: {type: integer, min: 2, unit: grid, description: Plate rows.}
   depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
   plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
   pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
@@ -21,7 +21,7 @@ inputs:
   max_shoe_mm: {type: number, min: 1, unit: mm, description: Widest base across the exterior.}
   side_clearance_mm: {type: number, min: 0.1, unit: mm, description: Gap at each side of the widest base.}
   cover_diameter_mm: {type: number, min: 1, unit: mm, description: Flat screw cover diameter.}
-  roof_mm: {type: number, min: 1, unit: mm, description: Material above the opening.}
+  roof_mm: {type: number, min: 0, unit: mm, description: Material above the opening. Zero leaves the top open.}
   seat_y_mm: {type: number, unit: mm, description: Inner shelf height from grid centre.}
   seat_rise_mm: {type: number, min: 0, unit: mm, description: Rise across the shelf toward the side wall.}
   stop_rise_mm: {type: number, min: 0, unit: mm, description: Height and run of the optional front ramp.}

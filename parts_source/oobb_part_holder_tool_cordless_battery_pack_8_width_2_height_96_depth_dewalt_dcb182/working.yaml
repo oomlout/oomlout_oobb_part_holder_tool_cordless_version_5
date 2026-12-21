@@ -1,0 +1,381 @@
+blender: &id001
+  bevel_mm: 0
+  height: 900
+  objects:
+  - material: teal
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: 3dpr.stl
+  samples: 16
+  save_scene: false
+  views:
+    render:
+      eye:
+      - 1
+      - -1.45
+      - 1.25
+      helper: blender/studio
+      margin: 1.14
+    render_front:
+      eye:
+      - 0
+      - -1
+      - 0
+      helper: blender/studio
+      margin: 1.12
+  width: 1000
+corner_radius_mm: 7
+cover_diameter_mm: 14
+deck_drop_mm: 2.25
+deck_width_mm: 63.5
+depth: 96
+design_basis: &id002
+  brief: Open-top holder for loose DeWalt XR batteries, connector down. Use only a
+    short section of the sides so pack height is unrestricted. The user's 4 Ah dc8182
+    matches the workshop DCB182 Type 2 in OOMP Tools.
+  connector: OOMP Tools battery_pack/slide.py estimates a 60 mm plastic deck, 52 mm
+    flange, 56 mm release hood and centred terminal block. The 54.4 mm open slot widens
+    at the wall to 59 mm for the hood. No mating contacts, rail lock or preload. Keep
+    the pack centred.
+  cover_seats: Four full-depth M6 mounts at X ±52.5 and Y ±7.5 mm. The 14 mm cover
+    lands can hide adjacent M3 bores. Allow for wall engagement in addition to the
+    96 mm reach.
+  evidence: OOMP Tools config/part_details/<id>/working.yaml and parts/<id>/three_d_model/working.glb.
+    The models share one illustrative slide. Check these estimates against the actual
+    cases. DCB182 overall dimensions vary across published sheets.
+  lip_study:
+    basis: All twelve OOMP pack references share an estimated slide. Distances are
+      from the wall with the release end at Z 10 mm. Verify the actual pack before
+      relying on the stops.
+    deck_end_z_mm: 115
+    depths_tested_mm:
+    - 96
+    - 105
+    guide_flange_end_z_mm: 83
+    lip_end_of_taper_z_mm: 88.5
+    lip_gap_mm: 46.4
+    lip_start_z_mm: 84.5
+    result: Paired 4 mm inward ramps gave 2.8 mm nominal overlap per side on the 52
+      mm plastic flange. A 5 mm forward probe reached both flange ends only on all
+      twelve models at either holder depth. The centred DCB182 first touched after
+      about 3.9 mm of travel. Its 44 mm bridge had 1.2 mm clearance per side. The
+      105 mm option leaves only 2 mm beyond the terminal fingers for a transverse
+      stop.
+    terminal_bridge_end_z_mm: 93
+    terminal_fingers_end_z_mm: 103
+  measurement_tolerance_mm: null
+  outline: OOBB v5 8 by 2, 119 by 29 mm with a 96 mm projection. Millimetres from
+    the wall centre, X across, Y up, Z out. R7 corners and R1.5 exposed edges except
+    cover lands and bores. The rear face stays flat.
+  pattern: OOBB v5 variables.json osp, osp_minus, hole_radius_m6_3dpr and hole_radius_m3_3dpr.
+    Full holes where the complete bore fits, otherwise keep accessible back holes.
+  support: Reference case is 115 by 80 by 68 mm. The shallow sides rise 10.5 mm above
+    the shoulders. The outer ledges support wide shoulders and a second land 2.25
+    mm lower supports the margins of the common plastic deck. Pack height is free
+    above. The 88 mm opening leaves 1 mm each side of the widest 86 mm reference.
+  support_check: The contact probe on both sides extends across the geometric length
+    midpoint for all twelve models. The longest packs have a midpoint 79 mm from the
+    wall and modelled bearing out to about 95 mm. This does not locate the mass centre
+    or establish resistance to tipping.
+  trial: A 2 mm step left the DCB182 supported on the deck alone. The 2.25 mm step
+    brings the outer guards and deck into contact together. The DCB184 also seats
+    0.25 mm lower on its rim and deck. The narrow DCBP034 relies on the deck margins
+    alone. Do not assume a universal physical fit.
+  verified_layout: The 96 mm paths include 6 M6 and 8 M3 bores, with 4 M6 and 13 M3
+    through the back only.
+edge_radius_mm: 1.5
+edge_reduction_mm: 1
+fit: &id003
+  contact_probe_mm: 0.25
+  expected_contacts:
+  - Shoulder
+  insertion_lift_mm: 25
+  material: PETG trial, untested
+  model_basis: GLB +X runs from release button to gauge, +Y points toward the contacts.
+    Rotate contacts down and put the release end 10 mm from the wall. Model shoulder
+    height locates each case on the same ledges.
+  notes: Measure the plastic deck and release hood before use. Confirm both sides
+    bear on plastic, the connector stays clear, and the pack is stable. Use the outer
+    corner mounts to keep screw heads out of the battery path. No latch or load rating.
+  origin_z_mm: 10
+  rotation_deg:
+  - 180
+  - 0
+  - -90
+  seat_gap_mm: 0.05
+guide_width_mm: 88
+height: 2
+helpers: &id004
+  blender: blender/studio
+  three_d: three_d/battery_pack
+loaded_view: &id005
+  eye:
+  - 1.45
+  - -1.22
+  - 0.65
+  helper: blender/studio
+  margin: 1.13
+m3_head_radius_mm: 3
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m6_radius_mm: 3.25
+oobb_details:
+  blender: *id001
+  corner_radius_mm: 7
+  cover_diameter_mm: 14
+  deck_drop_mm: 2.25
+  deck_width_mm: 63.5
+  depth: 96
+  design_basis: *id002
+  edge_radius_mm: 1.5
+  edge_reduction_mm: 1
+  fit: *id003
+  guide_width_mm: 88
+  height: 2
+  helpers: *id004
+  loaded_view: *id005
+  m3_head_radius_mm: 3
+  m3_radius_mm: 1.8
+  m6_head_radius_mm: 5
+  m6_radius_mm: 3.25
+  oobb_name: holder_tool_cordless
+  oobb_type: holder_tool_cordless
+  pitch_mm: 15
+  plate_mm: 6
+  primary_reference: dcb182
+  printed_pieces: &id006
+  - index: 1
+    name: DeWalt XR battery holder, contacts down
+    plate: 1
+    quantity: 1
+    role: holder
+    slot: 2
+    source: 3dpr
+  printed_role: holder
+  release_end_mm: 50
+  release_gap_mm: 59
+  run_scad: true
+  run_solidcraft: false
+  seat_y_mm: 4
+  slot_mm: 54.4
+  style: battery_pack
+  taxonomy_1: oobb
+  taxonomy_14: dewalt
+  taxonomy_15: dcb182
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: tool
+  taxonomy_5: cordless
+  taxonomy_6: battery_pack
+  taxonomy_7: 8_width
+  taxonomy_8: 2_height
+  taxonomy_9: 96_depth
+  title: DeWalt XR battery holder, contacts down
+  tool_references: &id007
+    dcb181:
+      capacity_ah: 1.5
+      evidence: Type 1 reference without gauge; manufacturer lists 110 x 45 mm, retailer
+        approximates width 80 mm. Shoulder, slide, release, badge and underside are
+        visual estimates. No specimen was measured.
+      height_mm: 45
+      id: tool_battery_pack_18_volt_dewalt_xr_1_5_amp_hour_dewalt_dcb181
+      length_mm: 110
+      model_file: dcb181.glb
+      model_sha256: bf60f57f2ac805875a254744ae250b296e8f871bb89d3b027e7774a96230f6c2
+      rail_width_mm: 52
+      shoulder_mm: 26
+      width_mm: 80
+    dcb182:
+      capacity_ah: 4
+      evidence: DCB182 Type 2. The 115 × 80 × 68 mm reference envelope uses published
+        dimensions. The shoulder, slide and latch are photo estimates. No mating or
+        electrical function is modelled.
+      expected_contacts:
+      - Deck
+      - Guard -1
+      - Guard 1
+      height_mm: 68
+      id: tool_battery_pack_18_volt_dewalt_xr_4_amp_hour_dewalt_dcb182
+      length_mm: 115
+      model_file: dcb182.glb
+      model_sha256: acba8b353bb20326c8569801525d64e987e0e2b3260eca1b020c3d5fac5e163e
+      rail_width_mm: 52
+      seat_drop_mm: 0.25
+      shoulder_mm: 49
+      width_mm: 80
+    dcb183:
+      capacity_ah: 2
+      evidence: 115 x 80 x 48 mm manufacturer nominal envelope; compact profile, 29
+        mm shoulder, rails, latch, gauge and underside are visual estimates. Revision
+        and fit are unverified.
+      height_mm: 48
+      id: tool_battery_pack_18_volt_dewalt_xr_2_amp_hour_dewalt_dcb183
+      length_mm: 115
+      model_file: dcb183.glb
+      model_sha256: 9b28c8b6b0eb9e019945f60484618979fd8864eff1a5bf7c11c5a59a7c92e3c4
+      rail_width_mm: 52
+      shoulder_mm: 29
+      width_mm: 80
+    dcb184:
+      capacity_ah: 5
+      evidence: Reference envelope 115 x 80 x 68 mm is a manufacturer listing; shoulder,
+        slide, latch, gauge and case details are estimates. Product images show multiple
+        cosmetic generations; revision is unconfirmed. No mating function is modelled.
+      expected_contacts:
+      - Deck
+      - Upper rim -1
+      - Upper rim 1
+      height_mm: 68
+      id: tool_battery_pack_18_volt_dewalt_xr_5_amp_hour_dewalt_dcb184
+      length_mm: 115
+      model_file: dcb184.glb
+      model_sha256: 9b9a63b7da77cdedd6d9d81ba53cb3c460e0adbc39bc3fe7f7baac5211a7b458
+      rail_width_mm: 52
+      seat_drop_mm: 0.25
+      shoulder_mm: 49
+      width_mm: 80
+    dcb185:
+      capacity_ah: 1.3
+      evidence: Assumed Type 1 without gauge. Manufacturer lists 110 x 45 mm; width
+        80 mm is an inherited estimate. Retailer gives 48 mm height. Type, shoulder,
+        slide, release and underside are unverified.
+      height_mm: 45
+      id: tool_battery_pack_18_volt_dewalt_xr_1_3_amp_hour_dewalt_dcb185
+      length_mm: 110
+      model_file: dcb185.glb
+      model_sha256: 5479f348fe11dbf4a95f5cb6721f5be27f937973decfe19efb596f64431eaeef
+      rail_width_mm: 52
+      shoulder_mm: 26
+      width_mm: 80
+    dcb187:
+      capacity_ah: 3
+      evidence: Manufacturer nominal 132 x 84 x 57 mm, with conflicting retailer data.
+        Mid-height case, 38 mm shoulder, rails, latch, gauge and underside estimated;
+        no physical specimen.
+      height_mm: 57
+      id: tool_battery_pack_18_volt_dewalt_xr_3_amp_hour_dewalt_dcb187
+      length_mm: 132
+      model_file: dcb187.glb
+      model_sha256: 529d43ec261c37f7c66eebeb2c24e22997af07d7f30f17955abe9db5ab46fa7a
+      rail_width_mm: 52
+      shoulder_mm: 38
+      width_mm: 84
+    dcb546:
+      capacity_ah: 6
+      evidence: DeWalt regional listing 123 × 82 × 91 mm; datasheet 125 × 85 × 90
+        mm. Shoulder and interface details estimated.
+      height_mm: 91
+      id: tool_battery_pack_18_54_volt_dewalt_xr_flexvolt_6_amp_hour_dewalt_dcb546
+      length_mm: 123
+      model_file: dcb546.glb
+      model_sha256: 56977a96b224a9e5fda8650e528b3abe67c2fa48164b42a89cf4d2efa719779a
+      rail_width_mm: 52
+      shoulder_mm: 72
+      width_mm: 82
+    dcb547:
+      capacity_ah: 9
+      evidence: DeWalt listing 138 × 86 × 98 mm; datasheet 138 × 87 × 97 mm, older
+        sheet 125 × 85 × 90 mm. Interface and shoulder estimated.
+      height_mm: 98
+      id: tool_battery_pack_18_54_volt_dewalt_xr_flexvolt_9_amp_hour_dewalt_dcb547
+      length_mm: 138
+      model_file: dcb547.glb
+      model_sha256: dd5706e1ede755310149469eff179d91c179bd7476322d059843409b536c42dd
+      rail_width_mm: 52
+      shoulder_mm: 79
+      width_mm: 86
+    dcb548:
+      capacity_ah: 12
+      evidence: DeWalt listing 138 × 86 × 98 mm; datasheet 138 × 87 × 97 mm and alternate
+        145 × 85 × 95 mm. Interface and shoulder estimated.
+      height_mm: 98
+      id: tool_battery_pack_18_54_volt_dewalt_xr_flexvolt_12_amp_hour_dewalt_dcb548
+      length_mm: 138
+      model_file: dcb548.glb
+      model_sha256: 9b4b0577bda1820d1f8224c07d1968a30b12d7624b041a4eebbfa6d81eb71e9e
+      rail_width_mm: 52
+      shoulder_mm: 79
+      width_mm: 86
+    dcbp034:
+      capacity_ah: 1.7
+      evidence: DeWalt nominal 107 x 65 x 57 mm; conflicting sheets list 105 x 65
+        x 50 or 47 mm. POWERSTACK shoulder 38 mm and slide, gauge, underside and release
+        are estimates without a physical specimen.
+      expected_contacts:
+      - Deck
+      height_mm: 57
+      id: tool_battery_pack_18_volt_dewalt_xr_1_7_amp_hour_powerstack_dewalt_dcbp034
+      length_mm: 107
+      model_file: dcbp034.glb
+      model_sha256: 1490aaa9e7b91bec993656614cc58b0ddeb168654f4c5a7a4c16c8a7894a55d7
+      rail_width_mm: 52
+      seat_drop_mm: 0.25
+      shoulder_mm: 38
+      width_mm: 65
+    dcbp318:
+      capacity_ah: 3.5
+      evidence: 120 x 77 x 55 mm retailer approximation, conflicting XJ 119 x 76.9
+        x 49 mm. Shoulder and all interface details estimated.
+      height_mm: 55
+      id: tool_battery_pack_18_volt_dewalt_xr_3_5_amp_hour_powerstack_dewalt_dcbp318
+      length_mm: 120
+      model_file: dcbp318.glb
+      model_sha256: ab537e5ad07c645dc7fd12b9707210a2b06e4263a64bdbbbaffad33fad25a513
+      rail_width_mm: 52
+      shoulder_mm: 36
+      width_mm: 77
+    dcbp518:
+      capacity_ah: 5
+      evidence: DeWalt regional listing 132 × 85 × 64 mm; brochure 131.4 × 83.4 ×
+        56 mm. Shoulder and interface details estimated.
+      height_mm: 64
+      id: tool_battery_pack_18_volt_dewalt_xr_5_amp_hour_powerstack_dewalt_dcbp518
+      length_mm: 132
+      model_file: dcbp518.glb
+      model_sha256: 7a83a60589edd716bfac55b7f396229386d08e6c36671887363f25c07c88a97e
+      rail_width_mm: 52
+      shoulder_mm: 45
+      width_mm: 85
+  transition_mm: 5
+  variant: Turn the battery contacts down with the release button toward the wall.
+    Lower it between the short guides so the plastic shoulders sit on the two ledges.
+    Lift straight up to remove it. Leave overhead space for your tallest pack.
+  width: 8
+oobb_name: holder_tool_cordless
+oobb_type: holder_tool_cordless
+pitch_mm: 15
+plate_mm: 6
+primary_reference: dcb182
+printed_pieces: *id006
+printed_role: holder
+release_end_mm: 50
+release_gap_mm: 59
+run_scad: true
+run_solidcraft: false
+seat_y_mm: 4
+slot_mm: 54.4
+style: battery_pack
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: dewalt
+taxonomy_15: dcb182
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: tool
+taxonomy_5: cordless
+taxonomy_6: battery_pack
+taxonomy_7: 8_width
+taxonomy_8: 2_height
+taxonomy_9: 96_depth
+title: DeWalt XR battery holder, contacts down
+tool_references: *id007
+transition_mm: 5
+variant: Turn the battery contacts down with the release button toward the wall. Lower
+  it between the short guides so the plastic shoulders sit on the two ledges. Lift
+  straight up to remove it. Leave overhead space for your tallest pack.
+width: 8

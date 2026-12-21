@@ -72,14 +72,15 @@ def sleeve_sites(p, blocked, make_body):
                         raise ValueError("Insufficient material for the corner bore")
                     hole["seat_diameter_mm"] = p["cover_diameter_mm"]
                 holes.append(hole)
-            elif corner:
+            elif corner and (x,y) not in p.get("short_corners", ()):
                 raise ValueError("Corner mounting bore intersects opening")
             else:
                 clear = p[size+"_head_radius_mm"] + p["edge_radius_mm"]
                 if not blocked(p, x, y, clear):
                     holes.append(dict(x=x, y=y, size=size, radius=p[size+"_radius_mm"]))
-    if sum("seat_diameter_mm" in hole for hole in holes) != 4:
-        raise ValueError("Expected four full-length mounting corners")
+    corners = {(i*pitch,j*pitch) for i in (-nx,nx) for j in (-ny,ny)}
+    if not corners <= {(h["x"],h["y"]) for h in holes if h["size"] == "m6"}:
+        raise ValueError("Expected four M6 mounting corners")
     return holes
 
 

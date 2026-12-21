@@ -7,7 +7,7 @@ def main(**kwargs):
     kwargs["run_oomp_populate"] = True
 
     kwargs["run_oomp"] = True
-    kwargs["run_holder"] = True
+    kwargs.setdefault("run_3mf", True)
 
     kwargs["run_action"] = True
     #kwargs["run_action"] = False
@@ -26,19 +26,21 @@ def main(**kwargs):
     kwargs["export_stl"] = kwargs.get("export_stl", True)
     kwargs["verify_solidcraft"] = kwargs.get("verify_solidcraft", False)
 
-    # The cradle helper produces STEP, STL and the OOMP label in one pass.
-    # Keep the base routes available for mixed projects.
+    # Holders use the normal SCAD route and have no extra SVG/legacy actions.
     definitions = load_definitions(Path.cwd())
     if definitions and all(p.get("oobb_type") == "holder_tool_cordless" for p in definitions):
-        kwargs.update(run_scad=False, run_solidcraft=False, run_action=False, run_svg=False)
+        kwargs.update(run_solidcraft=False, run_action=False, run_svg=False)
 
     import working
     working.run(**kwargs)
+    if kwargs["render_blender"] and kwargs.get("render_workshop", True):
+        import working_workshop
+        working_workshop.main(**kwargs)
     from helper._framework.discovery import ROOT
     from helper._framework.documentation import generate_documentation
     generate_documentation(ROOT)
     from action_generate_readmes import generate
-    generate(ROOT)
+    generate(ROOT, refresh_navigation=False)
 
 if __name__ == '__main__':
     kwargs = {}

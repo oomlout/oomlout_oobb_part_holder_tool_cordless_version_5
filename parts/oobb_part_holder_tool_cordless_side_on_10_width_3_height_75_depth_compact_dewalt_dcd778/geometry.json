@@ -1,0 +1,550 @@
+{
+  "size_mm": [
+    149,
+    44,
+    75
+  ],
+  "slot_mm": 86.0,
+  "counts": {
+    "m6": 23,
+    "m3": 58
+  },
+  "holes_mm": [
+    {
+      "x": -67.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 75,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": -67.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -67.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 75
+    },
+    {
+      "x": -67.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -67.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 75,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": -60.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -60.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -60.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -60.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -60.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -52.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 75
+    },
+    {
+      "x": -45.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": -45.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -45.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -37.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -37.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -30.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -30.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -30.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -30.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -30.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -22.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -22.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -22.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -22.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -22.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -15.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -7.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -7.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -7.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -7.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -7.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 0.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 7.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 7.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 7.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 7.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 7.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 15.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 22.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 22.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 22.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 22.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 22.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 30.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 30.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 30.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 30.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 30.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 37.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 37.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 37.5,
+      "y": 0.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 37.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 37.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 45.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 45.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 45.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 45.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 45.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 52.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 52.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 60.0,
+      "y": -15.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": 60.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": 60.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 60.0,
+      "y": 15.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 67.5,
+      "y": -15.0,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 75,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": 67.5,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 75
+    },
+    {
+      "x": 67.5,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 67.5,
+      "y": 15.0,
+      "size": "m6",
+      "radius": 3.25
+    }
+  ],
+  "volume_mm3": 120038.09,
+  "step_volume_mm3": 120028.41,
+  "stl_sha256": "b4683ed119befa2e74df010ea9c7ab48a245ce192ab5e6fa6fae72e2563eeabf",
+  "scad_sha256": "d081fce30862d40e0d749df7b55f6c6459536c456dbefa83c23ccec56f266d06",
+  "fit": {
+    "reference": "tool_drill_hammer_18_volt_dewalt_xr_dewalt_dcd778",
+    "insertion_lift_mm": 9,
+    "contact_sides": [
+      "left",
+      "right"
+    ],
+    "components": 72,
+    "probe_contacts": [
+      "Rear cap",
+      "Torque collar"
+    ],
+    "scope": "Bare tool. No wall hardware, fitted pack, belt clip or load test.",
+    "forward_probe_mm": 15,
+    "stop_sides": [
+      "left",
+      "right"
+    ],
+    "stop_contacts": [
+      "Cooling slot -1 2",
+      "End seam",
+      "Motor shell",
+      "Rear cap",
+      "Rear guard",
+      "Torque collar"
+    ]
+  }
+}

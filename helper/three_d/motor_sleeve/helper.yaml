@@ -1,10 +1,13 @@
-title: Wraparound motor sleeve
-use: Enclose a motor with an open handle slot and four through mounts.
-avoid: the head cannot enter a closed top opening.
+title: Motor sleeves and open cradles
+use: Support the motor above a handle slot with optional lips and four through mounts.
+avoid: the handle is too wide to leave a bearing surface on each side.
 result: Millimetre sleeve, screw cover clearances and wall grid plan.
 inputs:
   width: {type: integer, min: 3, unit: grid, description: Plate columns.}
-  height: {type: integer, min: 3, unit: grid, description: Plate rows.}
+  height: {type: integer, min: 2, unit: grid, description: Plate rows.}
+  open_top: {type: boolean, default: false, description: End the side walls below the motor axis and omit the roof.}
+  stop_rise_mm: {type: number, min: 0, default: 0, unit: mm, description: Vertical rise and horizontal run of the last seat ramp.}
+  stop_land_mm: {type: number, min: 0, default: 0, unit: mm, description: Length of the raised seat after the ramp.}
   depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
   plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
   pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
@@ -25,7 +28,7 @@ inputs:
   tip_allowance_mm: {type: number, min: 0, unit: mm, description: Added radial room at mouth.}
 match:
   fields:
-    sleeve_style: [wraparound]
+    sleeve_style: [wraparound, open]
 dependencies:
   - helper/three_d/motor_sleeve/solid.py
   - helper/three_d/holder_grid.py

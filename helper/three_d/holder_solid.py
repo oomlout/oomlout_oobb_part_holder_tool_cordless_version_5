@@ -47,6 +47,8 @@ def finish_sleeve(shape, p):
     y = (p["height"]-1)*p["pitch_mm"]/2
     for u in (-x, x):
         for v in (-y, y):
+            if (u,v) in p.get("short_corners", ()):
+                continue
             pad = BRepPrimAPI_MakeCylinder(axis(u, v, p["depth"]-2*e),
                                           p["cover_diameter_mm"]/2, 2*e).Shape()
             join = BRepAlgoAPI_Fuse(shape, pad)
@@ -116,24 +118,46 @@ def build(p, recipe):
     return shape
 
 
-def export(shape, folder, **kwargs):
-    tolerance = kwargs.get("chord_mm", 0.015)
+def export_step(shape, folder):
     step = STEPControl_Writer()
     if (step.Transfer(shape, STEPControl_AsIs) != IFSelect_RetDone or
             step.Write(str(folder / "3dpr.step")) != IFSelect_RetDone):
         raise IOError("STEP export failed")
+
+
+def read_tessellation(path):
+    """Remove collapsed triangles and pairs of coincident, opposed faces at fillet tangencies."""
+    import numpy as np
+    import trimesh
+    mesh = trimesh.load_mesh(path)
+    mesh.update_faces(mesh.nondegenerate_faces())
+    if not mesh.is_watertight:
+        _, groups, counts = np.unique(np.sort(mesh.faces, axis=1), axis=0,
+                                      return_counts=True, return_inverse=True)
+        twins = counts[groups] == 2
+        if twins.any():
+            normals = mesh.face_normals[twins][np.argsort(groups[twins])]
+            if not np.allclose(normals[::2], -normals[1::2]):
+                raise ValueError("Unexpected overlapping tessellation faces")
+            mesh.update_faces(~twins)
+    mesh.remove_unreferenced_vertices()
+    if not mesh.is_volume:
+        raise ValueError("Open or inverted tessellation")
+    return mesh
+
+
+def export(shape, folder, **kwargs):
+    """Standalone helper previews/tests. Production STL is compiled by working_scad."""
+    tolerance = kwargs.get("chord_mm", 0.015)
+    export_step(shape, folder)
     BRepMesh_IncrementalMesh(shape, tolerance, False, 0.12, True)
     writer = StlAPI_Writer()
     writer.ASCIIMode = False
     if not writer.Write(shape, str(folder / "3dpr.stl")):
         raise IOError("STL export failed")
-    # The STL writer can collapse vertices at spherical fillet poles.
-    import trimesh
     path = folder / "3dpr.stl"
-    mesh = trimesh.load_mesh(path)
-    mesh.update_faces(mesh.nondegenerate_faces())
-    mesh.remove_unreferenced_vertices()
-    if not mesh.is_volume or mesh.body_count != 1:
+    mesh = read_tessellation(path)
+    if mesh.body_count != 1:
         raise ValueError("Invalid STL after removing collapsed triangles")
     mesh.export(path)
     return mesh

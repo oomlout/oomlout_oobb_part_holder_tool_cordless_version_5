@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_holder_tool_cordless_side_on_10_width_7_height_75_depth_dewalt_dcd778",
+    "index": 1,
+    "role": "holder",
+    "name": "DeWalt DCD778 side-on full combi drill holder",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/w5opdx_1",
+      "bip": "https://oom.lt/bip/black_chaos_flag_kitten_1",
+      "md5": "https://oom.lt/md5/16e4c9_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_tool_cordless_side_on_10_width_7_height_75_depth_dewalt_dcd778_1"
+    }
+  }
+]

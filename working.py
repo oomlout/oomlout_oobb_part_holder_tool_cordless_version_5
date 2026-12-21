@@ -26,7 +26,8 @@ def main(**kwargs):
 def run(**kwargs):
 
     import working_cad
-    run_holder = kwargs.pop("run_holder", False)
+    run_3mf = kwargs.pop("run_3mf", False)
+    slice_profiles = kwargs.pop("slice_profiles", False)
     selected_solidcraft = working_cad.solidcraft_mode(kwargs.get("run_solidcraft", False))
     native_context = dict(kwargs.pop("solidcraft_context", None) or {})
     if selected_solidcraft == "working_scad":
@@ -50,13 +51,9 @@ def run(**kwargs):
     if kwargs.get("run_oomp", False):
         import working_oomp
         oomp_kwargs = copy.deepcopy(kwargs_2)
-        if kwargs.get("run_solidcraft", False) or run_holder:
+        if kwargs.get("run_solidcraft", False) or kwargs.get("run_scad", False):
             oomp_kwargs["wait_for_completion"] = True
         working_oomp.main(**oomp_kwargs)
-
-    if run_holder:
-        import working_holder
-        working_holder.main(**kwargs_2)
 
     if kwargs.get("run_scad", False):        
         kwargs2 = copy.deepcopy(kwargs_2)
@@ -65,12 +62,21 @@ def run(**kwargs):
         import working_scad
         working_scad.main(**kwargs2)
         if kwargs.get("generate_stl", False):
+            import working_holder
+            working_holder.main(**kwargs_2)
             import working_printed_pieces
             working_printed_pieces.main(**kwargs_2)
+            if run_3mf:
+                import working_3mf
+                working_3mf.main(slice_profiles=slice_profiles, **kwargs_2)
 
     if kwargs.get("render_blender", False):
         import working_blender
         working_blender.main(**kwargs_2)
+
+    if kwargs.get("run_scad") and kwargs.get("generate_stl"):
+        import working_navigation
+        working_navigation.main(**kwargs_2)
 
     #add run_svg
     if kwargs.get("run_svg", False):        

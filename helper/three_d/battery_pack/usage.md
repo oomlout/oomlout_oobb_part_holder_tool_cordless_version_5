@@ -1,3 +1,3 @@
 # three_d/battery_pack · 1 matches
 
-- oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182
+- oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182

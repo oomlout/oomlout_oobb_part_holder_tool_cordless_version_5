@@ -1,29 +1,43 @@
+<!-- oobb-presentation:start -->
 # OOBB cordless tool holders
 
-All four holders mount through full-length M6 corner bores. The three tool sleeves load from the front. The DCF85M sleeve surrounds the motor, the shared XR sleeve supports an inverted tool by its empty battery base, and the FK-XBJ sleeve hangs the router with its long shoe parallel to the wall.
+> AI-generated CAD images and instructions. Errors possible.
 
-The open battery holder takes loose XR packs from above, contacts down and release button toward the wall. Its short side guides leave room for taller packs.
+## Summary
 
-**AI-generated prototypes.** The fit views use bare tools and batteries from [OOMP Tools](https://github.com/oomlout/oomp_tool_version_5). Physical fit, balance, retention and load capacity remain untested.
+These single-piece wall holders store DeWalt cordless drills, impact drivers and XR batteries alongside the GGEEBOOD FK-XBJ trim router. Choose a full or compact cradle, then print it from the supplied STL or 3MF. Each design also includes STEP and editable OpenSCAD files.
 
-[Build and add a driver](README_AI.md) · [Part definitions](config/part_details/README.md) · [Local catalogue](webserver/README.md)
+The [OOBB project](https://github.com/oomlout/oomlout_oobb_version_5) supplies the mounting grid. The tool and battery models come from [OOMP Tools](https://github.com/oomlout/oomp_tool_version_5).
+
+[![AI-generated CAD render of loaded tool and battery holders above a workbench](presentation/images/thumbnails/workshop.jpg)](presentation/images/workshop.png)
+
+[Full workshop render](presentation/images/workshop.png) · [Editable Blender scene](presentation/scenes/workshop.blend) · [Scene layout](config/workshop.yaml)
+
+This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
+
+## Details
+
+**[Browse 11 holders by mounting style](navigation_oobb/oobb/part/holder/tool/cordless/)** · [AI guide and rebuild commands](README_AI.md) · [Source definitions](config/part_details/)
+
+Width and height use 15 mm OOBB units. Subtract 1 mm from each overall span for the finished wall face. Depth is the projection from the wall in millimetres.
 
 ## Parts
 
-<!-- oomp:readme:start -->
-[DeWalt DCF85M wraparound motor cradle](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/README.md) · [STL](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/3dpr.stl) · [STEP](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/3dpr.step) · [Empty cradle](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/three_d_model/render.png)
+Choose **side on** to keep the DCD778 chuck or DCF85M bit holder parallel to the wall. Choose **back to wall** for a DCF85M pointing out into the room.
 
-[![AI-generated view of DeWalt DCF85M wraparound motor cradle](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/three_d_model/render_loaded.png)](parts/oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m/README.md)
+**Battery base** supports a bare XR tool upside down or the router upright by its empty shoe. **Battery pack** supports a loose XR pack with its contacts down.
 
-[GGEEBOOD FK-XBJ trim router wall holder](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/README.md) · [STL](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/3dpr.stl) · [STEP](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/3dpr.step) · [Empty cradle](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/three_d_model/render.png)
+[![AI-generated CAD view of DeWalt DCD778 side-on compact combi drill holder](parts/oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778/three_d_model/thumbnail.jpg)](parts/oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778/)
 
-[![AI-generated view of GGEEBOOD FK-XBJ trim router wall holder](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/three_d_model/render_loaded.png)](parts/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/README.md)
+[DeWalt DCD778 side-on compact combi drill holder](parts/oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778/)
 
-[DeWalt 18 V XR wraparound base holder](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/README.md) · [STL](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/3dpr.stl) · [STEP](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/3dpr.step) · [Empty cradle](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/three_d_model/render.png)
+## 3D Print
 
-[![AI-generated view of DeWalt 18 V XR wraparound base holder](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/three_d_model/render_loaded.png)](parts/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/README.md)
+[Print project folder](output/main/) · [Plate guide](output/main/README.md) · [Plates 1–9](output/main/working.3mf) · [Plates 10–11](output/main/working_2.3mf)
 
-[DeWalt XR battery holder, contacts down](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/README.md) · [STL](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/3dpr.stl) · [STEP](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/3dpr.step) · [Empty cradle](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/three_d_model/render.png)
+## Assembly
 
-[![AI-generated view of DeWalt XR battery holder, contacts down](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/three_d_model/render_loaded.png)](parts/oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182/README.md)
-<!-- oomp:readme:end -->
+Print one holder with the flat back on the bed. The supplied 3MF projects use PLA. Mount through the four M6 corners. The compact side-on DCD778 needs a short screw through its 6 mm back at the upper right to clear the chuck.
+
+Open the **Together** or **Exploded** SCAD view in a part folder to see how the tool comes out. Move `separation` from 0 to 100. Physical fit, balance, retention and load capacity remain untested.
+<!-- oobb-presentation:end -->

@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "components/render_printed_pieces.py": "692ac8b41d4882473f5734c198c7f8b1e86a53c3f9eab5f5e809f6293bf7d8fa",
+    "config/part_details/oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj/tool.glb": "9d0d2af0160ebd8aa6342dca2a581ff97ab00d374867ae34b545163b78a76600",
+    "config/part_details/oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr/dcf787.glb": "e649132666ef2ca091cfc436c372b9c40b1596762ddee85546dd1d65d4f10ea5",
+    "config/part_details/oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182/dcb182.glb": "acba8b353bb20326c8569801525d64e987e0e2b3260eca1b020c3d5fac5e163e",
+    "config/part_details/oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182/dcb183.glb": "9b28c8b6b0eb9e019945f60484618979fd8864eff1a5bf7c11c5a59a7c92e3c4",
+    "config/part_details/oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182/dcb184.glb": "9b9a63b7da77cdedd6d9d81ba53cb3c460e0adbc39bc3fe7f7baac5211a7b458",
+    "config/part_details/oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778/tool.glb": "22980be4156d7b0791145da4fbf5637d184150c472d767b8bbcf87531fc1cac3",
+    "config/part_details/oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m/tool.glb": "bf761183cc41f8124f0f6f39cf2568d0bcf65a4b81956fb38e599658282a1d71",
+    "config/workshop.yaml": "6a53195aba4e36108acae16127805fce73fe533c00b26b5065281cbc99e43ca8",
+    "helper/blender/pipeline.py": "15d31020d46cbe3bb411290627d851a5b42132b29a7915936d6cf80520a30482",
+    "helper/material/palette.yaml": "7d957f7c52b743d0eb2095356c8857d4f242f0b18b43e1dcf4d1574ad4471112",
+    "holder_fit.py": "11c53f784780f172ade567ca77a3579130c86bb1825f4e8409e1a28d02d85c80",
+    "parts/oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m/3dpr.stl": "abfe2a5b716c80da57869573dcc40a05b0fb4a02fc1c42b8f2e89ce373f5f253",
+    "parts/oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj/3dpr.stl": "98abbf67eafd855f03bd0931072c5805f4019281c4ea03a0f6dc445b3a806846",
+    "parts/oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr/3dpr.stl": "24a82c18408959f7aa247e1182be92653c4eb5aca083a237a89e8d69c38e532d",
+    "parts/oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182/3dpr.stl": "7d51cb074ddbc3064fb25cf475ad06e76ec7561c43cde9b785fbec8e49a7d4a8",
+    "parts/oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778/3dpr.stl": "b4683ed119befa2e74df010ea9c7ab48a245ce192ab5e6fa6fae72e2563eeabf",
+    "parts/oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m/3dpr.stl": "c6b07b47efcf8f9ded5eb0e45585e5920a821ff6b47dd5b619327fa360c848fa",
+    "presentation/scripts/workshop.py": "cf63cf5cb47c304f9648d29b796cd4c841b0ca089eda75ce87a03878684cf3c1",
+    "resolved_poses": "95f83f96853fe62a14d22c6265ae0970e1ab3b459ed1aeef08a97be066348bb1",
+    "working_workshop.py": "83ccff77b4baa950c5d8234383af1d455c1cfb5d79b63eefbb70997dde5ff2fe"
+  },
+  "outputs": {
+    "workshop.blend": "eb5627a13060fe6d049f02c25443bde77a7a6fe5bc7f735d7c45ef8d8d986b0f",
+    "workshop.png": "e17cfa748e8bd5f8b47b3a54975cfb1c49394533c9b17719297e59d045aa886a"
+  }
+}

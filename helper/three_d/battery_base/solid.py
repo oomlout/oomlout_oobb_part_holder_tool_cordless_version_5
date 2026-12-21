@@ -25,7 +25,8 @@ def make_body(p):
     # Trim the pocket cutter from below to form the two shelves and front ramps.
     drop = p.get("relief_depth_mm", 0)
     floor = y-drop-1
-    pocket = BRepPrimAPI_MakeBox(gp_Pnt(-g, floor, t), 2*g, p["ceiling"]-floor, d-t+1).Shape()
+    top = p["ceiling"] if p["roof_mm"] else h/2+1
+    pocket = BRepPrimAPI_MakeBox(gp_Pnt(-g, floor, t), 2*g, top-floor, d-t+1).Shape()
     offset = p["slot_offset_mm"]
     if rise:
         surface = [(t-1, y), (start, y), (start+rise, y+rise), (d+2, y+rise)]
@@ -42,7 +43,7 @@ def make_body(p):
         edge = offset + sign*x
         wedge = prism(edge, sign*(g+1)-edge, surface+[(d+2, -h), (t-1, -h)], sign*p["slope"])
         pocket = BRepAlgoAPI_Cut(pocket, wedge).Shape()
-    slot = BRepPrimAPI_MakeBox(gp_Pnt(offset-x, -h/2-1, t), 2*x, h/2+1+p["ceiling"], d-t+1).Shape()
+    slot = BRepPrimAPI_MakeBox(gp_Pnt(offset-x, -h/2-1, t), 2*x, h/2+1+top, d-t+1).Shape()
     cut = BRepAlgoAPI_Cut(BRepAlgoAPI_Cut(stock, pocket).Shape(), slot)
     cut.SimplifyResult()
     return finish_sleeve(cut.Shape(), p)

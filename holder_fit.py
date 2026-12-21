@@ -33,6 +33,8 @@ def tool_pose(source, p, ref):
         return path, [0, -rear, up], [90, -90+pitch, 90] if pitch else [0, -90, 180]
     axis_height = ref["height_mm"] - p["head_diameter_mm"]/2
     up = p["axis_y_mm"] - fit["seat_drop_mm"] - axis_height
+    if p["style"] == "side_on":
+        return path, [fit["tool_rear_x_mm"], -p["axis_z_mm"], up], [0, 90, -90]
     return path, [0, -fit["tool_rear_mm"], up], [0, 90, 180]
 
 
@@ -59,6 +61,7 @@ def check_fit(mesh, source, p, ref):
     contacts = []
     sides = set()
     stop_sides = set()
+    stop_contacts = set()
     spans = {}
     lift = fit["insertion_lift_mm"]
     placement = holder_transform(position, angles)
@@ -84,9 +87,17 @@ def check_fit(mesh, source, p, ref):
                 sides.add(side)
                 low, high = spans.get(side, (start_z, end_z))
                 spans[side] = [min(low, start_z), max(high, end_z)]
-            if fit.get("forward_probe_mm"):
-                pulled = tool.translate([0, 0, fit["forward_probe_mm"]])
-                stop_sides.update(side for side, _, _ in contact_regions(holder ^ pulled))
+        if fit.get("forward_probe_mm"):
+            pulled = tool.translate([0, 0, fit["forward_probe_mm"]])
+            probe = holder ^ pulled
+            if name in fit.get("excluded_stop_contacts", ()) and probe.volume() > 1e-6:
+                raise ValueError(f"Pull would load {name}")
+            for side, _, end_z in contact_regions(probe):
+                land = p.get("hook_land_mm", p["stop_land_mm"]) if side == "right" else p["stop_land_mm"]
+                ramp_start = p["depth"] - land - p["stop_rise_mm"]
+                if end_z >= ramp_start:
+                    stop_sides.add(side)
+                    stop_contacts.add(name)
     expected = ref.get("expected_contacts", fit.get("expected_contacts"))
     if len(sides) != 2 or sorted(contacts) != sorted(expected):
         raise ValueError(f"{ref['id']} probe reached {contacts} on {sides}")
@@ -103,7 +114,8 @@ def check_fit(mesh, source, p, ref):
     if fit.get("forward_probe_mm"):
         if len(stop_sides) != 2:
             raise ValueError(f"{ref['id']} straight pull missed a front stop")
-        result.update(forward_probe_mm=fit["forward_probe_mm"], stop_sides=sorted(stop_sides))
+        result.update(forward_probe_mm=fit["forward_probe_mm"], stop_sides=sorted(stop_sides),
+                      stop_contacts=sorted(stop_contacts))
     return result
 
 

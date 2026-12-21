@@ -251,21 +251,21 @@ def make_scad_generic(part):
             start = 0.5
         
 
-        oobb.opsc_make_object(f'{folder}/{mode}.scad', thing["components"], mode=mode, save_type=save_type, overwrite=overwrite, layers=layers, tilediff=tilediff, start=start)
+        oobb.opsc_make_object(f'{folder}/{mode}.scad', thing["components"], mode=mode, resolution=kwargs.get("resolution", 50), save_type=save_type, overwrite=overwrite, layers=layers, tilediff=tilediff, start=start)
         cleanup_raw_scad_artifacts(folder)
         
 
 
     yaml_file = f"{folder}/working.yaml"
     #partial dump
-    with open(yaml_file, 'w') as file:
+    with open(yaml_file, 'w', encoding='utf-8') as file:
         part_new = copy.deepcopy(part)
         kwargs_new = part_new.get("kwargs", {})
         kwargs_new.pop("save_type","")
         part_new["kwargs"] = kwargs_new
         import os
         cwd = os.getcwd()
-        part_new["project_name"] = cwd
+        part_new["project_name"] = os.path.basename(cwd)
         part_new["id_oobb"] = thing["id"]
         #part_new["thing"] = thing
         part_new.pop("thing", "")
@@ -273,14 +273,14 @@ def make_scad_generic(part):
     
     #full dump
     yaml_file = f"{folder}/thing.yaml"
-    with open(yaml_file, 'w') as file:
+    with open(yaml_file, 'w', encoding='utf-8') as file:
         part_new = copy.deepcopy(part)
         kwargs_new = part_new.get("kwargs", {})
         kwargs_new.pop("save_type","")
         part_new["kwargs"] = kwargs_new
         import os
         cwd = os.getcwd()
-        part_new["project_name"] = cwd
+        part_new["project_name"] = os.path.basename(cwd)
         part_new["id_oobb"] = thing["id"]
         part_new["thing"] = thing
         yaml.dump(part_new, file)

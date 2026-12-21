@@ -6,7 +6,7 @@ from ..holder_grid import preview_plate, sleeve, sleeve_sites
 
 def blocked(p, x, y, clear):
     # Approach along Z through the tightest section at the mouth.
-    if abs(x) + clear > p["guide"] or y + clear > p["ceiling"]:
+    if abs(x) + clear > p["guide"] or (p["roof_mm"] and y + clear > p["ceiling"]):
         return True
     x = abs(x - p["slot_offset_mm"])
     if x + clear <= p["inner"]:
@@ -49,9 +49,9 @@ def action(**kwargs):
                     z-reach-last < 2*r or p["stop_start"]-z-reach < 2*r):
                 raise ValueError("Keep reliefs separated and clear of the back and front stops")
             last = z + reach
-    if min(p["roof_mm"], p["height_mm"]/2 + p["seat_y_mm"] - drop,
+    if (0 < p["roof_mm"] <= 2*r or min(p["height_mm"]/2 + p["seat_y_mm"] - drop,
            p["ceiling"] - p["lip_y"] - p["seat_rise_mm"]/cos(pitch),
-           p["stop_start"] - p["plate_mm"]) <= 2*r:
+           p["stop_start"] - p["plate_mm"]) <= 2*r):
         raise ValueError("Allow for the roof, stops and edge radii")
     from .solid import make_body
     p["holes"] = sleeve_sites(p, blocked, make_body)

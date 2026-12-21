@@ -1,0 +1,132 @@
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: tool
+taxonomy_5: cordless
+taxonomy_6: side_on
+taxonomy_7: 10_width
+taxonomy_8: 4_height
+taxonomy_9: 84_depth
+taxonomy_10: compact
+taxonomy_14: dewalt
+taxonomy_15: dcf85m
+title: DeWalt DCF85M side-on compact impact driver holder
+variant: Point the empty bit holder to the right, parallel to the wall. Lift 9 mm, slide in from the front and lower behind both 6 mm lips. Rest the fixed spindle
+  on the narrow hook. Leave the release collar clear. Lift before pulling out.
+oobb_type: holder_tool_cordless
+style: side_on
+run_scad: true
+run_solidcraft: false
+printed_role: holder
+helpers:
+  three_d: three_d/side_on
+  blender: blender/studio
+width: 10
+height: 4
+depth: 84
+stop_rise_mm: 6
+stop_land_mm: 4.5
+plate_mm: 6
+pitch_mm: 15
+edge_reduction_mm: 1
+corner_radius_mm: 7
+edge_radius_mm: 1.5
+m6_radius_mm: 3.25
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m3_head_radius_mm: 3
+head_diameter_mm: 63
+axis_y_mm: 10.5
+cover_diameter_mm: 14
+tool_reference:
+  id: tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m
+  height_mm: 200
+  model_file: tool.glb
+  model_sha256: bf761183cc41f8124f0f6f39cf2568d0bcf65a4b81956fb38e599658282a1d71
+  source: https://github.com/oomlout/oomp_tool_version_5/blob/main/config/part_details/tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m/working.yaml
+  model_source: parts/tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m/three_d_model/working.glb
+  head_length_mm: 100
+  bare_shoe_width_mm: 77
+  measurement_tolerance_mm: null
+  evidence: Owner calipers give 63 mm across the motor and 77 mm across the bare shoe. The 100 mm head, spindle dimensions, light, rear shoulder and release geometry
+    are illustrative.
+fit:
+  tool_rear_x_mm: -50
+  seat_drop_mm: 0
+  forward_probe_mm: 15
+  contact_probe_mm: 0.38
+  insertion_lift_mm: 9
+  expected_contacts:
+  - Hex drive spindle
+  - Rear housing
+  material: PETG trial, untested
+  notes: Check the actual tool, including battery and belt clip, before use. Test balance, retention, fasteners and load on a sample. No load rating or mechanical
+    lock. Measure the short fixed spindle and rear overhang. Check for clearance around the moving release collar and nose guard.
+  excluded_stop_contacts:
+  - Quick release collar
+  - Knurl band 0
+  - Knurl band 1
+  - Knurl band 2
+  - Knurl band 3
+  - Trigger
+  - Lower nose guard
+design_basis:
+  brief: Front-loading side-on holder with two rounded retaining lips and a free handle. Open top.
+  axes: Millimetres from the rear face centre. X right along the drive axis, Y up, Z out from the wall. Tool rear is the model rear datum. Print wall face down.
+  outline: 149 by 59 by 84 mm. OOBB v5 pitch 15 mm less 1 mm per wall span. R7 corners, R1.5 exposed edges, flat back.
+  pattern: Complete M6 and M3 through bores on a 7.5 mm grid. Only accessible back holes inside the tool opening. Check geometry.json for all centres and depths.
+  cover_seats: M6 corners at X ±67.5 and Y ±22.5 mm. All four M6 corner bores span the complete projection. Long corner bores have 14 mm cover seats. Leave off a
+    cover that hides a needed M3 hole.
+  hook: The modelled spindle has radius 9 mm. Between the light at 87.3 mm and the release at 93 mm from the motor rear, a 3.75 mm hook spans 88.65 to 92.4 mm. Its
+    seat lies 9.08 mm below the axis. This is a narrow model-based fit with no measured tolerance.
+  relief: The 5 mm trial relief touched the moving collar during a forward probe. Lower the outer shelf by 10 mm to keep the release collar clear. The rear seat ends
+    4 mm beyond the motor rear, before the neck at 5 mm.
+  stops: Rear ramp starts at Z 73.5 beyond the cap bosses, spindle ramp at Z 57. Both rise 6 mm at 45 degrees. The rear cap bosses require the longer projection.
+  verified_fit: The model cleared a 9 mm lift and slide. A 0.38 mm downward probe reached only Hex drive spindle and Rear housing. A 15 mm straight pull at seated
+    height intersected both stops. The probe displacement is not free play.
+blender:
+  width: 1000
+  height: 900
+  samples: 16
+  bevel_mm: 0
+  save_scene: false
+  objects:
+  - source: 3dpr.stl
+    material: teal
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+  views:
+    render:
+      helper: blender/studio
+      eye:
+      - 1.25
+      - -1.5
+      - 1.18
+      margin: 1.13
+    render_front:
+      helper: blender/studio
+      eye:
+      - 0
+      - -1
+      - 0
+      margin: 1.12
+loaded_view:
+  helper: blender/studio
+  eye:
+  - 1.18
+  - -2.1
+  - 0.78
+  margin: 1.1
+axis_z_mm: 45
+roof_mm: 0
+left_wall_x_mm: -53
+right_wall_x_mm: 53
+seat_edge_mm: -46
+hook_edge_mm: 38.650000000000006
+seat_y_mm: -18.1
+hook_y_mm: 1.42
+hook_width_mm: 3.75
+collar_drop_mm: 10
+hook_land_mm: 21

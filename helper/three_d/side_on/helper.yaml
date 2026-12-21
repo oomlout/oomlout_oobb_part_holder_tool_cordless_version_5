@@ -1,0 +1,39 @@
+title: Side-on tool cradle
+use: Hang a drill or driver parallel to the wall on two front-loading seats with retaining lips.
+avoid: tool controls or moving parts occupy a proposed bearing area.
+result: Offset seats, handle opening and verified OOBB bore plan in millimetres.
+inputs:
+  width: {type: integer, min: 3, unit: grid, description: Plate columns.}
+  height: {type: integer, min: 2, unit: grid, description: Plate rows.}
+  depth: {type: number, min: 1, unit: mm, description: Overall projection from wall.}
+  plate_mm: {type: number, min: 1, unit: mm, description: Back thickness.}
+  pitch_mm: {type: number, min: 1, unit: mm, description: Full pitch.}
+  edge_reduction_mm: {type: number, min: 0, unit: mm, description: Total reduction per axis.}
+  corner_radius_mm: {type: number, min: 0.1, unit: mm, description: Plan corner radius.}
+  edge_radius_mm: {type: number, min: 0.1, unit: mm, description: Body fillet.}
+  m6_radius_mm: {type: number, min: 0.1, unit: mm, description: Large bore radius.}
+  m3_radius_mm: {type: number, min: 0.1, unit: mm, description: Small bore radius.}
+  m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
+  m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
+  cover_diameter_mm: {type: number, min: 1, unit: mm, description: Flat front diameter at the long corner bores.}
+  roof_mm: {type: number, min: 0, unit: mm, description: Set zero for an open top.}
+  left_wall_x_mm: {type: number, unit: mm, description: Left edge of the pocket.}
+  right_wall_x_mm: {type: number, unit: mm, description: Right edge of the pocket. Extend past the stock for a projecting chuck.}
+  seat_edge_mm: {type: number, unit: mm, description: Inside edge of the rear motor seat along X.}
+  hook_edge_mm: {type: number, unit: mm, description: Inside edge of the right support along X.}
+  seat_y_mm: {type: number, unit: mm, description: Level of rear motor seat.}
+  hook_y_mm: {type: number, unit: mm, description: Bearing level under the bit holder or torque collar.}
+  hook_width_mm: {type: number, min: 0, default: 0, unit: mm, description: Width of raised spindle support. Zero for a broad shelf.}
+  collar_drop_mm: {type: number, min: 0, default: 0, unit: mm, description: Lower the adjacent surface to clear the release collar.}
+  stop_rise_mm: {type: number, min: 0, unit: mm, description: Height and run of both retaining ramps.}
+  stop_land_mm: {type: number, min: 0, unit: mm, description: Front flat length on the motor seat.}
+  hook_land_mm: {type: number, min: 0, unit: mm, description: Front flat length on the right seat.}
+match:
+  fields:
+    style: [side_on]
+    oobb_type: [holder_tool_cordless]
+dependencies:
+  - helper/three_d/side_on/solid.py
+  - helper/three_d/battery_base/solid.py
+  - helper/three_d/holder_grid.py
+  - helper/three_d/holder_solid.py

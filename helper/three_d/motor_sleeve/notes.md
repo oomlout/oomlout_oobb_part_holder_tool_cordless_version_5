@@ -1,3 +1,5 @@
 The lower arc supports the motor. The top arc and straight sides allow a lifted front insertion. The helper checks the complete bore axis against the uncut model, including its rounds. Nearby M3 holes can sit under the corner covers. The example shows the front silhouette before fillets.
 
 The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-length cylinders, the flat seats, grid clearance, export validity and rejection of oversized covers and undersized grids. CAD requires cadquery-ocp and trimesh. The catalogue build also checks the saved driver model. Test the print, fasteners and tool physically.
+
+Set both stop dimensions to zero for an uninterrupted taper. With a lip, the lower arc rises over a 45 degree ramp and the roof crown stays level to provide lift clearance. The stop land includes the front edge round. For an open cradle, set open_top and place the axis above the top edge. Check the approach over the lips as well as the final seated pose.

@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m",
+    "index": 1,
+    "role": "holder",
+    "name": "DeWalt DCF85M compact open motor cradle",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6m2vkz_1",
+      "bip": "https://oom.lt/bip/practice_vacuum_capital_busy_1",
+      "md5": "https://oom.lt/md5/a97e10_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m_1"
+    }
+  }
+]

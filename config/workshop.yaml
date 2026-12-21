@@ -1,0 +1,28 @@
+# Positions in mm along the wall and above the bench. Each ID follows parts/.
+width: 2400
+height: 1350
+samples: 64
+wall:
+  - part: oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778
+    at: [-372, 265]
+  - part: oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m
+    at: [-118, 265]
+  - part: oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj
+    at: [64, 265]
+  - part: oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr
+    at: [230, 265]
+    reference: dcf787
+  - part: oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182
+    at: [381, 250]
+    reference: dcb182
+  - part: oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182
+    at: [381, 112]
+    reference: dcb183
+bench:
+  - part: oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m
+    at: [-287, -140]
+    angle: 13
+  - part: oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182
+    reference: dcb184
+    at: [389, -208]
+    angle: -32

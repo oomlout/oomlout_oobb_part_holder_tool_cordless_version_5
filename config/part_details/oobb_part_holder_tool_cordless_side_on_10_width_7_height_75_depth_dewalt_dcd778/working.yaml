@@ -1,0 +1,121 @@
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: tool
+taxonomy_5: cordless
+taxonomy_6: side_on
+taxonomy_7: 10_width
+taxonomy_8: 7_height
+taxonomy_9: 75_depth
+taxonomy_14: dewalt
+taxonomy_15: dcd778
+title: DeWalt DCD778 side-on full combi drill holder
+variant: Point the chuck to the right, parallel to the wall. Lift 9 mm, slide in from the front and lower behind both 6 mm lips. Rest the rear cap and torque collar
+  on the two seats. The chuck projects through the open right end. Lift before pulling out.
+oobb_type: holder_tool_cordless
+style: side_on
+run_scad: true
+run_solidcraft: false
+printed_role: holder
+helpers:
+  three_d: three_d/side_on
+  blender: blender/studio
+width: 10
+height: 7
+depth: 75
+stop_rise_mm: 6
+stop_land_mm: 12.5
+plate_mm: 6
+pitch_mm: 15
+edge_reduction_mm: 1
+corner_radius_mm: 7
+edge_radius_mm: 1.5
+m6_radius_mm: 3.25
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m3_head_radius_mm: 3
+head_diameter_mm: 56.5
+axis_y_mm: -6
+cover_diameter_mm: 14
+tool_reference:
+  id: tool_drill_hammer_18_volt_dewalt_xr_dewalt_dcd778
+  height_mm: 205
+  model_file: tool.glb
+  model_sha256: 22980be4156d7b0791145da4fbf5637d184150c472d767b8bbcf87531fc1cac3
+  source: https://github.com/oomlout/oomp_tool_version_5/blob/main/config/part_details/tool_drill_hammer_18_volt_dewalt_xr_dewalt_dcd778/working.yaml
+  model_source: parts/tool_drill_hammer_18_volt_dewalt_xr_dewalt_dcd778/three_d_model/working.glb
+  head_length_mm: 197
+  bare_shoe_width_mm: 66.5
+  measurement_tolerance_mm: null
+  evidence: OOMP Tools DCD778 Type 2. Owner measured 197 mm along the drive axis with open chuck, 56.5 mm across motor, 66.5 mm across empty base. The grip, case,
+    joint, torque collar and switch positions are illustrative. This is a newer snapshot than the XR shoe trial.
+fit:
+  tool_rear_x_mm: -53
+  seat_drop_mm: 0
+  forward_probe_mm: 15
+  contact_probe_mm: 0.38
+  insertion_lift_mm: 9
+  expected_contacts:
+  - Torque collar
+  - Rear cap
+  material: PETG trial, untested
+  notes: Check the actual tool, including battery and belt clip, before use. Test balance, retention, fasteners and load on a sample. No load rating or mechanical
+    lock. Confirm the collar setting stays unchanged and check rear cap bearing. The illustrated case and torque collar outlines are estimates.
+design_basis:
+  brief: Front-loading side-on holder with two rounded retaining lips and a free handle. Keep a continuous roof above the motor.
+  axes: Millimetres from the rear face centre. X right along the drive axis, Y up, Z out from the wall. Tool rear is the model rear datum. Print wall face down.
+  outline: 149 by 104 by 75 mm. OOBB v5 pitch 15 mm less 1 mm per wall span. R7 corners, R1.5 exposed edges, flat back.
+  pattern: Complete M6 and M3 through bores on a 7.5 mm grid. Only accessible back holes inside the tool opening. Check geometry.json for all centres and depths.
+  cover_seats: M6 corners at X ±67.5 and Y ±45 mm. All four M6 corner bores span the complete projection. Long corner bores have 14 mm cover seats. Leave off a cover
+    that hides a needed M3 hole.
+  seats: The rear seat extends to 18 mm from the motor rear. The right seat begins at 104 mm under the torque collar, past the modelled shoulder ending at 101 mm.
+    Clearance at the right lets the chuck extend beyond the bracket.
+  stops: Both ramps rise 6 mm from Z 56.5 to 62.5. Leave the last 12.5 mm raised.
+  verified_fit: The model cleared a 9 mm lift and slide. A 0.38 mm downward probe reached only Torque collar and Rear cap. A 15 mm straight pull at seated height
+    intersected both stops. The probe displacement is not free play.
+blender:
+  width: 1000
+  height: 900
+  samples: 16
+  bevel_mm: 0
+  save_scene: false
+  objects:
+  - source: 3dpr.stl
+    material: teal
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+  views:
+    render:
+      helper: blender/studio
+      eye:
+      - 1.25
+      - -1.5
+      - 1.18
+      margin: 1.13
+    render_front:
+      helper: blender/studio
+      eye:
+      - 0
+      - -1
+      - 0
+      margin: 1.12
+loaded_view:
+  helper: blender/studio
+  eye:
+  - 1.18
+  - -2.1
+  - 0.78
+  margin: 1.1
+axis_z_mm: 42
+roof_mm: 16
+left_wall_x_mm: -56
+right_wall_x_mm: 80
+seat_edge_mm: -35
+hook_edge_mm: 51
+seat_y_mm: -34.32
+hook_y_mm: -33.85
+hook_width_mm: 0
+collar_drop_mm: 0
+hook_land_mm: 12.5

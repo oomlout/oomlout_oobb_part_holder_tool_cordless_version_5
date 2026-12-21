@@ -23,11 +23,27 @@ def make_scad(**kwargs):
         kwargs["oomp_run"] = build_variables["oomp_run"]
     parts = get_parts(kwargs, oomp_mode)
     
-    kwargs["parts"] = parts
-
+    regular = []
+    for part in parts:
+        if part["oobb_details"].get("oobb_type") != "holder_tool_cordless":
+            regular.append(part)
+            continue
+        selected = kwargs.get("filter", "")
+        if selected and selected not in part["id"]:
+            continue
+        # Let the shared dispatcher produce SCAD first. Resolve the OOBB
+        # modules before compiling so every download builds on its own.
+        part["kwargs"].setdefault("resolution", 108)
+        part["kwargs"]["save_type"] = "none"
+        scad_help.make_parts(parts=[part], filter=selected)
+        from holder_scad import publish_scad
+        publish_scad(part, generate_stl=kwargs["save_type"] == "all")
+        from pathlib import Path
+        from working_assembly import generate
+        generate(Path("parts") / part["id"], part["oobb_details"])
+    kwargs["parts"] = regular
     scad_help.make_parts(**kwargs)
-
-    if kwargs["navigation"]:
+    if regular and kwargs["navigation"]:
         oobb_style = False  
         sort = scad_help.get_navigation_sort(oobb_style=oobb_style)
         scad_help.generate_navigation(sort=sort)
@@ -80,6 +96,11 @@ def get_parts(kwargs, oomp_mode):
 
 
     return parts
+
+def get_holder_tool_cordless(thing, **kwargs):
+    from holder_scad import append_holder
+    append_holder(thing, **kwargs)
+
 
 def get_base(thing, **kwargs):
 

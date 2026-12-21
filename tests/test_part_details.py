@@ -30,6 +30,33 @@ class PartDefinitionTests(unittest.TestCase):
         self.populate.main()
         self.writer.assert_called_once_with([])
 
+    def test_new_holder_gets_full_taxonomy_and_a_permanent_piece(self):
+        source = dict(load_definitions(PROJECT)[0], width=9, height=7, depth=87.5,
+                      taxonomy_7="9_width", taxonomy_8="7_height", taxonomy_9="87d5_depth",
+                      taxonomy_15="test_driver")
+        with patch.object(self.populate, "load_definitions", return_value=[source]):
+            self.populate.main()
+        part, = self.writer.call_args.args[0]
+        details = part["oobb_details"]
+        self.assertEqual(build_part_id(source), build_part_id(part))
+        self.assertTrue(details["run_scad"])
+        self.assertFalse(details["run_solidcraft"])
+        piece, = details["printed_pieces"]
+        self.assertEqual((piece["index"], piece["source"], piece["quantity"]), (1, "3dpr", 1))
+        self.assertEqual(piece["role"], "holder")
+
+    def test_holder_cannot_skip_scad_or_override_identity(self):
+        source = load_definitions(PROJECT)[0]
+        for change in (dict(run_scad=False), dict(oobb_type="plate"),
+                       dict(oobb_details={"taxonomy_9": "1_depth"}), dict(oobb_details={"run_scad": False}),
+                       dict(oobb_details={"depth": -1}), dict(taxonomy_7="6x6"),
+                       dict(oobb_details={"printed_pieces": []})):
+            with self.subTest(change=change), patch.object(
+                self.populate, "load_definitions", return_value=[{**source, **change}]
+            ), self.assertRaises(ValueError):
+                self.populate.main()
+        self.writer.assert_not_called()
+
     def test_discovery_and_updated_measurements_reach_cad_and_helpers(self):
         source = create_definition(self.root, {
             "taxonomy_1": "Test Part", "oobb_type": "plate", "width": 3, "height": 4,

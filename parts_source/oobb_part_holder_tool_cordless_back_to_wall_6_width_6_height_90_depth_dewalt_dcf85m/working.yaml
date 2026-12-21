@@ -1,0 +1,218 @@
+axis_y_mm: -5.6
+blender: &id001
+  bevel_mm: 0
+  height: 900
+  objects:
+  - material: teal
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: 3dpr.stl
+  samples: 16
+  save_scene: false
+  views:
+    render:
+      eye:
+      - 1
+      - -1.65
+      - 1.05
+      helper: blender/studio
+      margin: 1.13
+    render_front:
+      eye:
+      - 0
+      - -1
+      - 0
+      helper: blender/studio
+      margin: 1.12
+  width: 1000
+corner_radius_mm: 7
+cover_diameter_mm: 14
+depth: 90
+design_basis: &id002
+  axes: Millimetres from wall face centre. X across, Y up, Z out toward the bit. Print
+    with Z up.
+  brief: User originally specified front insertion, 75 mm overall projection, R7 plate
+    corners, R1.5 exposed edges, flat wall face and four M6 bores through the full
+    extension.
+  cover_seats: Four full-depth M6 bores at X ±37.5 and Y ±37.5 mm with 14 mm cover
+    seats. Covers can hide adjacent M3 holes. Allow for wall engagement beyond the
+    90 mm holder.
+  cradle: Added radial envelope for the modelled cap bosses and badge backing. The
+    smaller tip radius raises the seat toward the mouth. Trial dimensions and head
+    radii are design choices.
+  lip: User requested a front catch. Both lower arcs ramp up 4 mm from Z 78 to 82
+    with an 8 mm land ending at Z 90. The estimated hammer case narrows beyond Z 73.5.
+    Check actual contact and lift clearance. The lip resists sliding but does not
+    lock.
+  outline: OOBB v5 6 by 6, 89 by 89 mm. Each span equals the grid count times 15 mm
+    less 1 mm. The four outermost holes are full-depth M6, centred 7 mm from each
+    edge. The R1.5 front round stops at each 14 mm flat cover seat.
+  pattern: OOBB version 5 variables.json osp, osp_minus and hole_radius_m6_3dpr /
+    hole_radius_m3_3dpr. Use every complete axial bore on the 7.5 mm lattice, preferring
+    M6 on the 15 mm grid. Check against all cavity and rim faces, including the taper
+    near the wall.
+  profile: The original 75 mm projection now reaches 90 mm. The lower seat keeps the
+    original taper, from a 35.85 mm radius at Z 6 to 33.172 mm at Z 90. The roof crown
+    stays level with 3.05 mm of material above it, giving extra clearance at the mouth.
+  revision: User requested a more robust continuous wrap above and around the motor,
+    four full-depth corner holes with at least 14 mm flat seats and no projecting
+    side or bottom mounting rows. Keep the handle slot below.
+  verified_fit: A 9 mm lift cleared the opening in the OOMP model. A 12 mm forward
+    probe at seated height reached both front ramps with the motor shell, hammer case
+    and badge backing. This probe distance is not the free travel before contact.
+    Check the real tool.
+  verified_layout: The 90 mm projection has 8 M6 and 18 M3 full-length bores, plus
+    14 M6 and 46 M3 through the 6 mm back only.
+edge_radius_mm: 1.5
+edge_reduction_mm: 1
+fit: &id003
+  contact_probe_mm: 0.3
+  expected_contacts:
+  - Cap boss 1 -1
+  - Cap boss 1 1
+  - Badge backing
+  forward_probe_mm: 12
+  insertion_lift_mm: 9
+  material: PETG trial, untested
+  model_basis: The local OOMP GLB uses negative X for height and negative Z toward
+    the bit. The motor axis is half a head diameter below the crown. A trial drop
+    of 0.14 mm brings both ends close to contact. Probe further down only to identify
+    bearing surfaces.
+  notes: The OOMP model omits the battery and clip. Check rear projection of the fitted
+    pack, grip and switch clearance, rail contact and retention with the actual driver.
+    No load rating or printer compensation beyond OOBB bore allowances.
+  seat_drop_mm: 0.14
+  tool_rear_mm: 12.5
+head_diameter_mm: 63
+height: 6
+helpers: &id004
+  blender: blender/studio
+  three_d: three_d/motor_sleeve
+lift_room_mm: 11.2
+loaded_view: &id005
+  eye:
+  - 1
+  - -1.25
+  - 0.48
+  helper: blender/studio
+  margin: 1.1
+m3_head_radius_mm: 3
+m3_radius_mm: 1.8
+m6_head_radius_mm: 5
+m6_radius_mm: 3.25
+neck_clearance_mm: 2
+neck_width_mm: 41
+oobb_details:
+  axis_y_mm: -5.6
+  blender: *id001
+  corner_radius_mm: 7
+  cover_diameter_mm: 14
+  depth: 90
+  design_basis: *id002
+  edge_radius_mm: 1.5
+  edge_reduction_mm: 1
+  fit: *id003
+  head_diameter_mm: 63
+  height: 6
+  helpers: *id004
+  lift_room_mm: 11.2
+  loaded_view: *id005
+  m3_head_radius_mm: 3
+  m3_radius_mm: 1.8
+  m6_head_radius_mm: 5
+  m6_radius_mm: 3.25
+  neck_clearance_mm: 2
+  neck_width_mm: 41
+  oobb_name: holder_tool_cordless
+  oobb_type: holder_tool_cordless
+  open_top: false
+  pitch_mm: 15
+  plate_mm: 6
+  printed_pieces: &id006
+  - index: 1
+    name: DeWalt DCF85M wraparound motor cradle
+    plate: 1
+    quantity: 1
+    role: holder
+    slot: 2
+    source: 3dpr
+  printed_role: holder
+  root_allowance_mm: 4.35
+  run_scad: true
+  run_solidcraft: false
+  sleeve_style: wraparound
+  stop_land_mm: 8
+  stop_rise_mm: 4
+  style: back_to_wall
+  taxonomy_1: oobb
+  taxonomy_14: dewalt
+  taxonomy_15: dcf85m
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: tool
+  taxonomy_5: cordless
+  taxonomy_6: back_to_wall
+  taxonomy_7: 6_width
+  taxonomy_8: 6_height
+  taxonomy_9: 90_depth
+  tip_allowance_mm: 1.672
+  title: DeWalt DCF85M wraparound motor cradle
+  tool_reference: &id007
+    bare_shoe_width_mm: 77
+    evidence: OOMP Tools records caliper widths of 63 mm at the motor and 77 mm at
+      the bare base. The body length is nominal. Height, rear tab, motor end and the
+      neck and switch widths from the compact helper are estimates.
+    head_length_mm: 100
+    height_mm: 200
+    id: tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m
+    kit: DCF85MM1T-GB
+    measurement_tolerance_mm: null
+    model_file: tool.glb
+    model_sha256: bf761183cc41f8124f0f6f39cf2568d0bcf65a4b81956fb38e599658282a1d71
+    model_source: parts/tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m/three_d_model/working.glb
+    motor_end_mm: 62
+    rear_overhang_mm: 4
+    source: https://github.com/oomlout/oomp_tool_version_5/blob/main/config/part_details/tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m/working.yaml
+    switch_width_mm: 39
+  variant: With the bit facing out, raise the driver 9 mm above its resting position,
+    slide in from the front and lower the motor behind the two rounded lips. Lift
+    before pulling out. The handle and battery hang free.
+  width: 6
+oobb_name: holder_tool_cordless
+oobb_type: holder_tool_cordless
+open_top: false
+pitch_mm: 15
+plate_mm: 6
+printed_pieces: *id006
+printed_role: holder
+root_allowance_mm: 4.35
+run_scad: true
+run_solidcraft: false
+sleeve_style: wraparound
+stop_land_mm: 8
+stop_rise_mm: 4
+style: back_to_wall
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: dewalt
+taxonomy_15: dcf85m
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: tool
+taxonomy_5: cordless
+taxonomy_6: back_to_wall
+taxonomy_7: 6_width
+taxonomy_8: 6_height
+taxonomy_9: 90_depth
+tip_allowance_mm: 1.672
+title: DeWalt DCF85M wraparound motor cradle
+tool_reference: *id007
+variant: With the bit facing out, raise the driver 9 mm above its resting position,
+  slide in from the front and lower the motor behind the two rounded lips. Lift before
+  pulling out. The handle and battery hang free.
+width: 6

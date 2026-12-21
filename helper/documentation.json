@@ -194,10 +194,17 @@
     "title": "Three-quarter studio",
     "use": "Show the assembled model with a floor shadow.",
     "used_by": [
-      "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
-      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
-      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr",
-      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_6_height_90_depth_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_10_width_5_height_96_depth_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_2_height_90_depth_compact_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182",
+      "oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_4_height_84_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_75_depth_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m"
     ]
   },
   {
@@ -613,10 +620,17 @@
     "use": "Create a one-line identification label.",
     "used_by": [
       "example_plate",
-      "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
-      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
-      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr",
-      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_6_height_90_depth_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_10_width_5_height_96_depth_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_2_height_90_depth_compact_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182",
+      "oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_4_height_84_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_75_depth_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m"
     ]
   },
   {
@@ -1036,7 +1050,7 @@
       },
       "height": {
         "description": "Plate rows.",
-        "min": 3,
+        "min": 2,
         "type": "integer",
         "unit": "grid"
       },
@@ -1109,8 +1123,8 @@
         "unit": "mm"
       },
       "roof_mm": {
-        "description": "Material above the opening.",
-        "min": 1,
+        "description": "Material above the opening. Zero leaves the top open.",
+        "min": 0,
         "type": "number",
         "unit": "mm"
       },
@@ -1181,7 +1195,7 @@
         ]
       }
     },
-    "result": "Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.",
+    "result": "Millimetre plan for open or enclosed supports with level or sloping shelves, optional stops and four through mounts.",
     "sources": [
       "helper/three_d/battery_base/working.py",
       "helper/three_d/battery_base/solid.py"
@@ -1190,8 +1204,10 @@
     "title": "Battery base sleeve",
     "use": "Hang a cordless tool by the flared casing at its battery opening.",
     "used_by": [
-      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
-      "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
+      "oobb_part_holder_tool_cordless_battery_base_10_width_2_height_96_depth_compact_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_10_width_5_height_96_depth_geebood_fk_xbj",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_2_height_90_depth_compact_dewalt_18_volt_xr",
+      "oobb_part_holder_tool_cordless_battery_base_8_width_5_height_90_depth_dewalt_18_volt_xr"
     ]
   },
   {
@@ -1354,11 +1370,11 @@
     "title": "Contacts-down battery holder",
     "use": "Carry a loose slide battery on the plastic shoulders with its connector clear.",
     "used_by": [
-      "oobb_part_holder_tool_cordless_battery_pack_8x2_dewalt_dcb182"
+      "oobb_part_holder_tool_cordless_battery_pack_8_width_2_height_96_depth_dewalt_dcb182"
     ]
   },
   {
-    "avoid": "the head cannot enter a closed top opening.",
+    "avoid": "the handle is too wide to leave a bearing surface on each side.",
     "dependencies": [
       "helper/three_d/motor_sleeve/solid.py",
       "helper/three_d/holder_grid.py",
@@ -1414,7 +1430,7 @@
       },
       "height": {
         "description": "Plate rows.",
-        "min": 3,
+        "min": 2,
         "type": "integer",
         "unit": "grid"
       },
@@ -1460,6 +1476,11 @@
         "type": "number",
         "unit": "mm"
       },
+      "open_top": {
+        "default": false,
+        "description": "End the side walls below the motor axis and omit the roof.",
+        "type": "boolean"
+      },
       "pitch_mm": {
         "description": "Full pitch.",
         "min": 1,
@@ -1474,6 +1495,20 @@
       },
       "root_allowance_mm": {
         "description": "Added radial room at base.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "stop_land_mm": {
+        "default": 0,
+        "description": "Length of the raised seat after the ramp.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "stop_rise_mm": {
+        "default": 0,
+        "description": "Vertical rise and horizontal run of the last seat ramp.",
         "min": 0,
         "type": "number",
         "unit": "mm"
@@ -1495,7 +1530,8 @@
     "match": {
       "fields": {
         "sleeve_style": [
-          "wraparound"
+          "wraparound",
+          "open"
         ]
       }
     },
@@ -1505,10 +1541,11 @@
       "helper/three_d/motor_sleeve/solid.py"
     ],
     "status": "Verified",
-    "title": "Wraparound motor sleeve",
-    "use": "Enclose a motor with an open handle slot and four through mounts.",
+    "title": "Motor sleeves and open cradles",
+    "use": "Support the motor above a handle slot with optional lips and four through mounts.",
     "used_by": [
-      "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m"
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_back_to_wall_6_width_6_height_90_depth_dewalt_dcf85m"
     ]
   },
   {
@@ -1560,6 +1597,194 @@
     "use": "Build eight vertices and six outward faces for a rectangular plate.",
     "used_by": [
       "example_plate"
+    ]
+  },
+  {
+    "avoid": "tool controls or moving parts occupy a proposed bearing area.",
+    "dependencies": [
+      "helper/three_d/side_on/solid.py",
+      "helper/three_d/battery_base/solid.py",
+      "helper/three_d/holder_grid.py",
+      "helper/three_d/holder_solid.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "collar_drop_mm": {
+        "default": 0,
+        "description": "Lower the adjacent surface to clear the release collar.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "corner_radius_mm": {
+        "description": "Plan corner radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "cover_diameter_mm": {
+        "description": "Flat front diameter at the long corner bores.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "depth": {
+        "description": "Overall projection from wall.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "edge_radius_mm": {
+        "description": "Body fillet.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "edge_reduction_mm": {
+        "description": "Total reduction per axis.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "height": {
+        "description": "Plate rows.",
+        "min": 2,
+        "type": "integer",
+        "unit": "grid"
+      },
+      "hook_edge_mm": {
+        "description": "Inside edge of the right support along X.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "hook_land_mm": {
+        "description": "Front flat length on the right seat.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "hook_width_mm": {
+        "default": 0,
+        "description": "Width of raised spindle support. Zero for a broad shelf.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "hook_y_mm": {
+        "description": "Bearing level under the bit holder or torque collar.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "left_wall_x_mm": {
+        "description": "Left edge of the pocket.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "m3_head_radius_mm": {
+        "description": "Small screw head clearance.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m3_radius_mm": {
+        "description": "Small bore radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m6_head_radius_mm": {
+        "description": "Large screw head clearance.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "m6_radius_mm": {
+        "description": "Large bore radius.",
+        "min": 0.1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "pitch_mm": {
+        "description": "Full pitch.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "plate_mm": {
+        "description": "Back thickness.",
+        "min": 1,
+        "type": "number",
+        "unit": "mm"
+      },
+      "right_wall_x_mm": {
+        "description": "Right edge of the pocket. Extend past the stock for a projecting chuck.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "roof_mm": {
+        "description": "Set zero for an open top.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "seat_edge_mm": {
+        "description": "Inside edge of the rear motor seat along X.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "seat_y_mm": {
+        "description": "Level of rear motor seat.",
+        "type": "number",
+        "unit": "mm"
+      },
+      "stop_land_mm": {
+        "description": "Front flat length on the motor seat.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "stop_rise_mm": {
+        "description": "Height and run of both retaining ramps.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "width": {
+        "description": "Plate columns.",
+        "min": 3,
+        "type": "integer",
+        "unit": "grid"
+      }
+    },
+    "key": "three_d/side_on",
+    "match": {
+      "fields": {
+        "oobb_type": [
+          "holder_tool_cordless"
+        ],
+        "style": [
+          "side_on"
+        ]
+      }
+    },
+    "result": "Offset seats, handle opening and verified OOBB bore plan in millimetres.",
+    "sources": [
+      "helper/three_d/side_on/working.py",
+      "helper/three_d/side_on/solid.py"
+    ],
+    "status": "Verified",
+    "title": "Side-on tool cradle",
+    "use": "Hang a drill or driver parallel to the wall on two front-loading seats with retaining lips.",
+    "used_by": [
+      "oobb_part_holder_tool_cordless_side_on_10_width_3_height_75_depth_compact_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_4_height_84_depth_compact_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_75_depth_dewalt_dcd778",
+      "oobb_part_holder_tool_cordless_side_on_10_width_7_height_84_depth_dewalt_dcf85m"
     ]
   }
 ]

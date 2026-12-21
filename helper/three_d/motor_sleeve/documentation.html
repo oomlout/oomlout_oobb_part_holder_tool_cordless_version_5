@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wraparound motor sleeve · OOBB cordless tool holders</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(115deg,#ffd6e0,#ffecd2 18%,#fff9c4 33%,#c8f7dc 49%,#c4f1f9 64%,#c3e0ff 78%,#e5d4ff 92%,#ffc8dd) fixed;color:#2d3748;font:16px/1.55 Inter,"Segoe UI",sans-serif}
+<title>Motor sleeves and open cradles · OOBB cordless tool holders</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(115deg,#ffd6e0,#ffecd2 18%,#fff9c4 33%,#c8f7dc 49%,#c4f1f9 64%,#c3e0ff 78%,#e5d4ff 92%,#ffc8dd) fixed;color:#2d3748;font:16px/1.55 Inter,"Segoe UI",sans-serif}
 main{max-width:1300px;margin:auto;padding:28px 4vw 80px}
 h1,h2,h3{font-family:Poppins,"Segoe UI",sans-serif;line-height:1.15;letter-spacing:-.035em;margin:.3em 0 .6em}h1{font-size:clamp(2.2rem,5vw,3.7rem)}h2{font-size:1.55rem}
 header,article,.bar,section{background:#ffffffdc;border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px #33457610;overflow-wrap:anywhere}
@@ -21,14 +21,14 @@ header h1{margin:.14em 0 .22em}article h2 a,.brand{text-decoration:none}a:hover{
 </style>
 <main><nav><a class="brand" href="../../documentation.html">OOBB cordless tool holders / Helpers</a>
 <a href="../../documentation.md">AI index</a> <a href="../../documentation.json">JSON</a>
-<a href="../../AGENTS.md">Agent guide</a></nav><header><span class="pill Verified">Verified</span><small>three d</small><h1>Wraparound motor sleeve</h1><p>Enclose a motor with an open handle slot and four through mounts.</p><p>Avoid when the head cannot enter a closed top opening.</p>
+<a href="../../AGENTS.md">Agent guide</a></nav><header><span class="pill Verified">Verified</span><small>three d</small><h1>Motor sleeves and open cradles</h1><p>Support the motor above a handle slot with optional lips and four through mounts.</p><p>Avoid when the handle is too wide to leave a bearing surface on each side.</p>
 <strong>Source files relative to the project root</strong><a class="location" href="working.py"><code>helper/three_d/motor_sleeve/working.py</code></a><a class="location" href="solid.py"><code>helper/three_d/motor_sleeve/solid.py</code></a><details><summary>Shared files relative to the project root</summary><a class="location" href="../../../helper/three_d/motor_sleeve/solid.py"><code>helper/three_d/motor_sleeve/solid.py</code></a><a class="location" href="../../../helper/three_d/holder_grid.py"><code>helper/three_d/holder_grid.py</code></a><a class="location" href="../../../helper/three_d/holder_solid.py"><code>helper/three_d/holder_solid.py</code></a></details></header>
 <nav class="bar"><a href="working.py">Source</a><a href="test_working.py">Tests</a>
 <a href="helper.yaml">Definition</a><a href="reference.md">Markdown</a><button data-copy>Copy for AI</button><pre hidden># three_d/motor_sleeve
 
-Enclose a motor with an open handle slot and four through mounts.
+Support the motor above a handle slot with optional lips and four through mounts.
 
-Avoid when the head cannot enter a closed top opening.
+Avoid when the handle is too wide to leave a bearing surface on each side.
 
 ## Source files relative to the project root
 
@@ -75,7 +75,10 @@ Millimetre sleeve, screw cover clearances and wall grid plan.
 ## Parameters
 
 - width (integer, grid, required, min 3) Plate columns.
-- height (integer, grid, required, min 3) Plate rows.
+- height (integer, grid, required, min 2) Plate rows.
+- open_top (boolean, default False) End the side walls below the motor axis and omit the roof.
+- stop_rise_mm (number, mm, default 0, min 0) Vertical rise and horizontal run of the last seat ramp.
+- stop_land_mm (number, mm, default 0, min 0) Length of the raised seat after the ramp.
 - depth (number, mm, required, min 1) Overall projection from wall.
 - plate_mm (number, mm, required, min 1) Back thickness.
 - pitch_mm (number, mm, required, min 1) Full pitch.
@@ -98,7 +101,7 @@ Millimetre sleeve, screw cover clearances and wall grid plan.
 ## Selection
 
 ```json
-{&quot;fields&quot;: {&quot;sleeve_style&quot;: [&quot;wraparound&quot;]}}
+{&quot;fields&quot;: {&quot;sleeve_style&quot;: [&quot;wraparound&quot;, &quot;open&quot;]}}
 ```
 
 ## Verification
@@ -109,19 +112,23 @@ The lower arc supports the motor. The top arc and straight sides allow a lifted 
 
 The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-length cylinders, the flat seats, grid clearance, export validity and rejection of oversized covers and undersized grids. CAD requires cadquery-ocp and trimesh. The catalogue build also checks the saved driver model. Test the print, fasteners and tool physically.
 
+Set both stop dimensions to zero for an uninterrupted taper. With a lip, the lower arc rises over a 45 degree ramp and the roof crown stays level to provide lift clearance. The stop land includes the front edge round. For an open cradle, set open_top and place the axis above the top edge. Check the approach over the lips as well as the final seated pose.
+
 ## Local dependencies
 
 - [`helper/three_d/motor_sleeve/solid.py`](../../../helper/three_d/motor_sleeve/solid.py)
 - [`helper/three_d/holder_grid.py`](../../../helper/three_d/holder_grid.py)
 - [`helper/three_d/holder_solid.py`](../../../helper/three_d/holder_solid.py)
 </pre></nav>
-<section><h2>Examples</h2><div class="grid"><a href="examples/01_typical/input.yaml"><img loading="lazy" alt="Wraparound motor sleeve" src="examples/01_typical/preview.svg">examples/01_typical/input.yaml</a></div><p>Millimetre sleeve, screw cover clearances and wall grid plan.</p>
+<section><h2>Examples</h2><div class="grid"><a href="examples/01_typical/input.yaml"><img loading="lazy" alt="Motor sleeves and open cradles" src="examples/01_typical/preview.svg">examples/01_typical/input.yaml</a></div><p>Millimetre sleeve, screw cover clearances and wall grid plan.</p>
 <pre>python action_helper.py example three_d/motor_sleeve
 python action_helper.py test three_d/motor_sleeve</pre></section>
-<section><h2>Parameters</h2><ul><li>width (integer, grid, required, min 3) Plate columns.</li><li>height (integer, grid, required, min 3) Plate rows.</li><li>depth (number, mm, required, min 1) Overall projection from wall.</li><li>plate_mm (number, mm, required, min 1) Back thickness.</li><li>pitch_mm (number, mm, required, min 1) Full pitch.</li><li>edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.</li><li>corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.</li><li>edge_radius_mm (number, mm, required, min 0.1) Body fillet.</li><li>m6_radius_mm (number, mm, required, min 0.1) Large bore radius.</li><li>m3_radius_mm (number, mm, required, min 0.1) Small bore radius.</li><li>m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.</li><li>m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.</li><li>head_diameter_mm (number, mm, required, min 1) Motor diameter.</li><li>neck_width_mm (number, mm, required, min 1) Widest neck feature.</li><li>neck_clearance_mm (number, mm, required, min 0.1) Additional space per side.</li><li>lift_room_mm (number, mm, required, min 1) Separation of the lower and upper arc centres.</li><li>cover_diameter_mm (number, mm, required, min 1) Clear flat diameter on front around each corner bore.</li><li>axis_y_mm (number, mm, required) Motor seat axis above plate centre.</li><li>root_allowance_mm (number, mm, required, min 0) Added radial room at base.</li><li>tip_allowance_mm (number, mm, required, min 0) Added radial room at mouth.</li></ul><h2>Verification</h2><p>The lower arc supports the motor. The top arc and straight sides allow a lifted front insertion. The helper checks the complete bore axis against the uncut model, including its rounds. Nearby M3 holes can sit under the corner covers. The example shows the front silhouette before fillets.
+<section><h2>Parameters</h2><ul><li>width (integer, grid, required, min 3) Plate columns.</li><li>height (integer, grid, required, min 2) Plate rows.</li><li>open_top (boolean, default False) End the side walls below the motor axis and omit the roof.</li><li>stop_rise_mm (number, mm, default 0, min 0) Vertical rise and horizontal run of the last seat ramp.</li><li>stop_land_mm (number, mm, default 0, min 0) Length of the raised seat after the ramp.</li><li>depth (number, mm, required, min 1) Overall projection from wall.</li><li>plate_mm (number, mm, required, min 1) Back thickness.</li><li>pitch_mm (number, mm, required, min 1) Full pitch.</li><li>edge_reduction_mm (number, mm, required, min 0) Total reduction per axis.</li><li>corner_radius_mm (number, mm, required, min 0.1) Plan corner radius.</li><li>edge_radius_mm (number, mm, required, min 0.1) Body fillet.</li><li>m6_radius_mm (number, mm, required, min 0.1) Large bore radius.</li><li>m3_radius_mm (number, mm, required, min 0.1) Small bore radius.</li><li>m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.</li><li>m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.</li><li>head_diameter_mm (number, mm, required, min 1) Motor diameter.</li><li>neck_width_mm (number, mm, required, min 1) Widest neck feature.</li><li>neck_clearance_mm (number, mm, required, min 0.1) Additional space per side.</li><li>lift_room_mm (number, mm, required, min 1) Separation of the lower and upper arc centres.</li><li>cover_diameter_mm (number, mm, required, min 1) Clear flat diameter on front around each corner bore.</li><li>axis_y_mm (number, mm, required) Motor seat axis above plate centre.</li><li>root_allowance_mm (number, mm, required, min 0) Added radial room at base.</li><li>tip_allowance_mm (number, mm, required, min 0) Added radial room at mouth.</li></ul><h2>Verification</h2><p>The lower arc supports the motor. The top arc and straight sides allow a lifted front insertion. The helper checks the complete bore axis against the uncut model, including its rounds. Nearby M3 holes can sit under the corner covers. The example shows the front silhouette before fillets.
 
-The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-length cylinders, the flat seats, grid clearance, export validity and rejection of oversized covers and undersized grids. CAD requires cadquery-ocp and trimesh. The catalogue build also checks the saved driver model. Test the print, fasteners and tool physically.</p></section>
-<section id="usage"><h2>Used by</h2><details><summary>1 matches</summary><ul><li>oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m</li></ul></details></section></main><script>const cards = Array.from(document.querySelectorAll('article'));
+The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-length cylinders, the flat seats, grid clearance, export validity and rejection of oversized covers and undersized grids. CAD requires cadquery-ocp and trimesh. The catalogue build also checks the saved driver model. Test the print, fasteners and tool physically.
+
+Set both stop dimensions to zero for an uninterrupted taper. With a lip, the lower arc rises over a 45 degree ramp and the roof crown stays level to provide lift clearance. The stop land includes the front edge round. For an open cradle, set open_top and place the axis above the top edge. Check the approach over the lips as well as the final seated pose.</p></section>
+<section id="usage"><h2>Used by</h2><details><summary>2 matches</summary><ul><li>oobb_part_holder_tool_cordless_back_to_wall_6_width_2_height_90_depth_compact_dewalt_dcf85m</li><li>oobb_part_holder_tool_cordless_back_to_wall_6_width_6_height_90_depth_dewalt_dcf85m</li></ul></details></section></main><script>const cards = Array.from(document.querySelectorAll('article'));
 const buttons = document.querySelectorAll('[data-mode]');
 let mode = "Helpers";
 function filter(){

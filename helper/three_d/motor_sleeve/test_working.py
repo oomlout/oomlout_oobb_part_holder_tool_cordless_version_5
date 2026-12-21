@@ -60,3 +60,9 @@ class TestSleeve(unittest.TestCase):
         for changes in (dict(height=5), dict(cover_diameter_mm=16), dict(width=5)):
             with self.assertRaises(ValueError):
                 self.helper.run(**{**self.values, **changes})
+
+    def test_invalid_lip_and_opening(self):
+        for changes in (dict(stop_rise_mm=4), dict(stop_land_mm=6),
+                        dict(open_top=True), dict(stop_rise_mm=9, stop_land_mm=6)):
+            with self.assertRaises(ValueError):
+                self.helper.run(**{**self.values, **changes})

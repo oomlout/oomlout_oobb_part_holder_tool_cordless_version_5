@@ -1,0 +1,207 @@
+{
+  "size_mm": [
+    89,
+    29,
+    90
+  ],
+  "slot_mm": 45.0,
+  "counts": {
+    "m6": 8,
+    "m3": 17
+  },
+  "holes_mm": [
+    {
+      "x": -37.5,
+      "y": -7.5,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 90,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": -37.5,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": -37.5,
+      "y": 7.5,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 90,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": -30.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": -30.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": -15.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -15.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -7.5,
+      "y": -7.5,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": -7.5,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": -7.5,
+      "y": 7.5,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 0.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 0.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 7.5,
+      "y": -7.5,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 7.5,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 7.5,
+      "y": 7.5,
+      "size": "m6",
+      "radius": 3.25
+    },
+    {
+      "x": 15.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 15.0,
+      "y": 7.5,
+      "size": "m3",
+      "radius": 1.8
+    },
+    {
+      "x": 30.0,
+      "y": -7.5,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": 30.0,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": 37.5,
+      "y": -7.5,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 90,
+      "seat_diameter_mm": 14
+    },
+    {
+      "x": 37.5,
+      "y": 0.0,
+      "size": "m3",
+      "radius": 1.8,
+      "depth_mm": 90
+    },
+    {
+      "x": 37.5,
+      "y": 7.5,
+      "size": "m6",
+      "radius": 3.25,
+      "depth_mm": 90,
+      "seat_diameter_mm": 14
+    }
+  ],
+  "volume_mm3": 83972.87,
+  "step_volume_mm3": 83946.64,
+  "stl_sha256": "abfe2a5b716c80da57869573dcc40a05b0fb4a02fc1c42b8f2e89ce373f5f253",
+  "scad_sha256": "0072829d6e385fd3791126a2fae7fe469ccffe9361a8158cfe37020c04fb0d24",
+  "fit": {
+    "reference": "tool_impact_driver_18_volt_dewalt_xr_dewalt_dcf85m",
+    "insertion_lift_mm": 9,
+    "contact_sides": [
+      "left",
+      "right"
+    ],
+    "components": 132,
+    "probe_contacts": [
+      "Badge backing",
+      "Cap boss 1 -1",
+      "Cap boss 1 1"
+    ],
+    "scope": "Bare tool. No wall hardware, fitted pack, belt clip or load test.",
+    "forward_probe_mm": 12,
+    "stop_sides": [
+      "left",
+      "right"
+    ],
+    "stop_contacts": [
+      "Badge backing",
+      "Hammer case",
+      "Motor shell"
+    ]
+  }
+}

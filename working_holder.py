@@ -1,6 +1,6 @@
-"""Publish individual, print-oriented tool holders from materialised OOMP records."""
+"""Check the production OpenSCAD mesh, then publish its STEP counterpart and fits."""
 from collections import Counter
-from importlib import import_module
+from hashlib import sha256
 import json
 from pathlib import Path
 from shutil import copyfile
@@ -8,23 +8,32 @@ from tempfile import TemporaryDirectory
 
 from jinja2 import Template
 import numpy as np
+import trimesh
+from OCP.BRepGProp import BRepGProp
+from OCP.GProp import GProp_GProps
 
-from helper._framework.discovery import ROOT, registry
+from helper._framework.discovery import ROOT
 from helper._framework.validation import read
 from helper.three_d import holder_solid as solid
 from holder_fit import check_fit
+from holder_scad import plan
 
 
 def generate(folder, details, **kwargs):
-    helper, _ = registry().select("three_d", details)
-    if helper is None:
-        raise ValueError(f"No cradle helper for {folder.name}")
-    p = helper.run(**{k: details[k] for k in helper.data["inputs"] if k in details})
-    recipe = import_module(helper.module().__package__ + ".solid")
+    volume_tolerance = kwargs.get("volume_tolerance", 0.001)
+    p, recipe = plan(details)
     size = [p["width_mm"], p["height_mm"], p["depth"]]
     with TemporaryDirectory() as directory:
         stage = Path(directory)
-        mesh = solid.export(solid.build(p, recipe), stage, **kwargs)
+        mesh = trimesh.load_mesh(folder/"3dpr.stl")
+        if not mesh.is_volume or mesh.body_count != 1 or abs(mesh.bounds[0,2]) > 1e-5:
+            raise ValueError("Expected one watertight holder on Z=0")
+        shape = solid.build(p, recipe)
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape, props)
+        if not np.isclose(mesh.volume, props.Mass(), rtol=volume_tolerance):
+            raise ValueError("OpenSCAD production volume disagrees with STEP")
+        solid.export_step(shape, stage)
         if not np.allclose(mesh.extents, size, atol=0.001) or mesh.euler_number != 2-2*len(p["holes"]):
             raise ValueError("Unexpected envelope or number of through holes")
         # A short cutter can create a back bore closing against a projecting arm.
@@ -34,7 +43,10 @@ def generate(folder, details, **kwargs):
             raise ValueError("An arm obstructs a mounting hole")
         counts = Counter(h["size"] for h in p["holes"])
         report = dict(size_mm=size, slot_mm=2*p["inner"], counts=counts,
-                      holes_mm=p["holes"], volume_mm3=round(mesh.volume, 2))
+                      holes_mm=p["holes"], volume_mm3=round(mesh.volume, 2),
+                      step_volume_mm3=round(props.Mass(), 2),
+                      stl_sha256=sha256((folder/"3dpr.stl").read_bytes()).hexdigest(),
+                      scad_sha256=sha256((folder/"3dpr.scad").read_bytes()).hexdigest())
         source = folder.parents[1] / "config/part_details" / folder.name
         if details.get("tool_reference", {}).get("model_file"):
             report["fit"] = check_fit(mesh, source, details, details["tool_reference"])
