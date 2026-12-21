@@ -195,6 +195,7 @@
     "use": "Show the assembled model with a floor shadow.",
     "used_by": [
       "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
       "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
     ]
   },
@@ -612,6 +613,7 @@
     "used_by": [
       "example_plate",
       "oobb_part_holder_tool_cordless_back_to_wall_6x6_dewalt_dcf85m",
+      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
       "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
     ]
   },
@@ -1084,6 +1086,26 @@
         "type": "number",
         "unit": "mm"
       },
+      "relief_centres_mm": {
+        "default": [],
+        "description": "Increasing distances from the wall to fastener reliefs on both level shelves.",
+        "type": "array",
+        "unit": "mm"
+      },
+      "relief_depth_mm": {
+        "default": 0,
+        "description": "Depth below the bearing face with equal run on each ramp.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
+      "relief_width_mm": {
+        "default": 0,
+        "description": "Width of each flat relief floor before fillets.",
+        "min": 0,
+        "type": "number",
+        "unit": "mm"
+      },
       "roof_mm": {
         "description": "Material above the opening.",
         "min": 1,
@@ -1121,6 +1143,12 @@
         "type": "number",
         "unit": "mm"
       },
+      "slot_offset_mm": {
+        "default": 0,
+        "description": "Shift a level slot right from the centre of the shoe opening.",
+        "type": "number",
+        "unit": "mm"
+      },
       "stop_land_mm": {
         "description": "Flat at the top of each optional stop.",
         "min": 0,
@@ -1151,15 +1179,16 @@
         ]
       }
     },
-    "result": "Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.",
+    "result": "Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.",
     "sources": [
       "helper/three_d/battery_base/working.py",
       "helper/three_d/battery_base/solid.py"
     ],
     "status": "Verified",
-    "title": "Inverted battery base sleeve",
+    "title": "Battery base sleeve",
     "use": "Hang a cordless tool by the flared casing at its battery opening.",
     "used_by": [
+      "oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj",
       "oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr"
     ]
   },

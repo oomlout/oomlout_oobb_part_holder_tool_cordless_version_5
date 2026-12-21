@@ -76,7 +76,7 @@ def sleeve_sites(p, blocked, make_body):
                 raise ValueError("Corner mounting bore intersects opening")
             else:
                 clear = p[size+"_head_radius_mm"] + p["edge_radius_mm"]
-                if not blocked(p, abs(x), y, clear):
+                if not blocked(p, x, y, clear):
                     holes.append(dict(x=x, y=y, size=size, radius=p[size+"_radius_mm"]))
     if sum("seat_diameter_mm" in hole for hole in holes) != 4:
         raise ValueError("Expected four full-length mounting corners")

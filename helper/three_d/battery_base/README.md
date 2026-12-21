@@ -1,6 +1,6 @@
-# Inverted battery base sleeve
+# Battery base sleeve
 
-![Inverted battery base sleeve](examples/01_typical/preview.svg)
+![Battery base sleeve](examples/01_typical/preview.svg)
 
 [Interactive guide](documentation.html) · [All helpers](../../README.md)
 
@@ -52,7 +52,7 @@ stop_land_mm: 6
 
 ## Expected result
 
-Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.
+Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.
 
 ## Parameters
 
@@ -69,6 +69,7 @@ Millimetre plan for a wraparound shell with internal sloping shelves, ramped sto
 - m6_head_radius_mm (number, mm, required, min 0.1) Large screw head clearance.
 - m3_head_radius_mm (number, mm, required, min 0.1) Small screw head clearance.
 - slot_mm (number, mm, required, min 1) Free gap between shelves for the grip.
+- slot_offset_mm (number, mm, default 0) Shift a level slot right from the centre of the shoe opening.
 - min_shoe_mm (number, mm, required, min 1) Narrowest base across the exterior.
 - max_shoe_mm (number, mm, required, min 1) Widest base across the exterior.
 - side_clearance_mm (number, mm, required, min 0.1) Gap at each side of the widest base.
@@ -79,6 +80,9 @@ Millimetre plan for a wraparound shell with internal sloping shelves, ramped sto
 - stop_rise_mm (number, mm, required, min 0) Height and run of the optional front ramp.
 - stop_land_mm (number, mm, required, min 0) Flat at the top of each optional stop.
 - seat_pitch_deg (number, deg, default 0, min 0, max 15) Forward rise for a short open sleeve.
+- relief_centres_mm (array, mm, default []) Increasing distances from the wall to fastener reliefs on both level shelves.
+- relief_width_mm (number, mm, default 0, min 0) Width of each flat relief floor before fillets.
+- relief_depth_mm (number, mm, default 0, min 0) Depth below the bearing face with equal run on each ramp.
 
 ## Selection
 
@@ -93,6 +97,8 @@ Verified · [Tests](test_working.py) · [Source](working.py) · [Metadata](helpe
 The front view shows the closed roof, internal shelves and open grip slot before fillets. Check clearance above the raised tool as well as the shelf overlap below the base. The long corner screws must span the entire sleeve plus the engagement required by the mounting hardware. Keep the casing clear of the roof and screw heads during insertion.
 
 Use the continuous pitch for a short holder with overhanging shoes. Set both stop dimensions to zero in this case. Long versions can instead use front stops and zero pitch. The full-depth grid is limited by actual wall and fillet clearance. Covers can hide adjacent M3 holes.
+
+For a flat shoe with an offset neck, shift the slot toward the neck and leave the guide opening centred. Level shelves accept transverse reliefs to clear fastener heads. Specify their centres in increasing order from the wall, the flat width and the depth. The ends ramp at 45 degrees. The front preview hides these grooves behind the stops. Ray tests measure the exported shelf, relief floors and lips on both sides.
 
 The outside spans use the full grid count times the pitch less the edge reduction. The front edge round stops at each corner seat. Local checks cover the exported outline, four outer M6 bores, full-depth mounts, pitch, roof and side walls, invalid dimensions and an alternate-size watertight export. Make All checks front insertion and contact on the saved bare-tool models. CAD and ray tests require cadquery-ocp, trimesh, NumPy and rtree. Check fit and load capacity physically.
 

@@ -4,11 +4,11 @@ Counts refer to selection rules. A match does not guarantee a generated output. 
 
 | Category | Matched | Unmatched |
 | --- | ---: | ---: |
-| [blender](blender/README.md) | 2 | 3 |
-| [dimension](dimension/README.md) | 3 | 2 |
-| [label](label/README.md) | 5 | 0 |
-| [material](material/README.md) | 0 | 5 |
-| [three_d](three_d/README.md) | 3 | 2 |
+| [blender](blender/README.md) | 3 | 3 |
+| [dimension](dimension/README.md) | 3 | 3 |
+| [label](label/README.md) | 6 | 0 |
+| [material](material/README.md) | 0 | 6 |
+| [three_d](three_d/README.md) | 4 | 2 |
 
 ## Unmatched blender
 
@@ -16,12 +16,12 @@ Counts refer to selection rules. A match does not guarantee a generated output. 
 
 ## Unmatched dimension
 
-- part (2)
+- part (3)
 
 ## Unmatched material
 
+- part (3)
 - other (3)
-- part (2)
 
 ## Unmatched three_d
 

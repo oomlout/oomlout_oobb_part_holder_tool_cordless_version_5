@@ -28,11 +28,8 @@ def main(**kwargs):
             source = root / "config/part_details" / folder.name
             refs = details.get("tool_references") or {"": details["tool_reference"]}
             for index, (key, ref) in enumerate(sorted(refs.items())):
-                path, rear, up, sign = tool_pose(source, details, ref)
-                pitch = details.get("seat_pitch_deg", 0)
-                # Rotate the inverted GLB about the shelf's transverse axis.
-                angles = [90, -90+pitch, 90] if pitch else [0, sign*90, 180]
-                tool = instance(path=path, rotation_deg=angles, position_mm=[0, -rear, up])
+                path, position, angles = tool_pose(source, details, ref)
+                tool = instance(path=path, rotation_deg=angles, position_mm=position)
                 name = "render_loaded" if not index else f"render_loaded_{key}"
                 loaded = dict(settings, objects=[*settings["objects"], tool], save_scene=False,
                               views={name: recipe("blender", details["loaded_view"])})

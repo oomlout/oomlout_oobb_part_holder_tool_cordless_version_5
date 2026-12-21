@@ -18,6 +18,12 @@ python -m pytest -q tests helper
 
 Make All runs population, OOMP materialisation, [holder export](working_holder.py), Blender, helper documentation and paired READMEs. The [sleeve](helper/three_d/motor_sleeve/reference.md) and [inverted cradle](helper/three_d/battery_base/reference.md) share their [OOBB grid](helper/three_d/holder_grid.py) and [Open Cascade exporter](helper/three_d/holder_solid.py). The STEP and STL use the same print clearances. The SCAD and SolidCraft switches are off for this recipe. For a geometry-only rebuild of an already materialised part, run `python working_holder.py`.
 
+## Sideways battery shoe
+
+The [FK-XBJ definition](config/part_details/oobb_part_holder_tool_cordless_battery_base_10x5_geebood_fk_xbj/working.yaml) reuses the battery base helper with level shelves. The offset slot centres the spindle under the shoe while leaving space for the switches. The two reliefs in each shelf clear the fasteners beneath the casing. Position them from the wall along Z. Check both seats, the sole-to-wall gap, and the lift needed to pass the front lips at the actual depth setting.
+
+For an upright tool with a flat bearing face, use a single `tool_reference`. Set `rotation_deg` in Blender's Z-up frame, then set `origin_x_mm` across the wall and `origin_z_mm` out from the wall. Measure `bearing_height_mm` vertically from the rotated model origin. The fit sweep and the loaded view share this pose. The optional `forward_probe_mm` checks that a straight pull at the seated height would hit both front lips. It cannot predict how easily a real tool might tilt or ride up a ramp.
+
 ## Add a tool to the inverted cradle
 
 The [XR definition](config/part_details/oobb_part_holder_tool_cordless_battery_base_8x5_dewalt_18_volt_xr/working.yaml) contains one printable part and several bare-tool references. Add a keyed entry under `tool_references` and save its OOMP Tools GLB beside the definition. Record the OOMP ID, source hash, shoe measurements and evidence, motor rear position, shoe height in the loaded pose and intended contacts. Each key gets its own clearance check and render. The first key alphabetically supplies the main view.

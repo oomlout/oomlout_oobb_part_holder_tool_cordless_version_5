@@ -1,7 +1,7 @@
-title: Inverted battery base sleeve
+title: Battery base sleeve
 use: Hang a cordless tool by the flared casing at its battery opening.
 avoid: the handle is as wide as the base or a positive latch is required.
-result: Millimetre plan for a wraparound shell with internal sloping shelves, ramped stops and four through mounts.
+result: Millimetre plan for a wraparound shell with level or sloping shelves, optional stops and four through mounts.
 inputs:
   width: {type: integer, min: 3, unit: grid, description: Plate columns.}
   height: {type: integer, min: 3, unit: grid, description: Plate rows.}
@@ -16,6 +16,7 @@ inputs:
   m6_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Large screw head clearance.}
   m3_head_radius_mm: {type: number, min: 0.1, unit: mm, description: Small screw head clearance.}
   slot_mm: {type: number, min: 1, unit: mm, description: Free gap between shelves for the grip.}
+  slot_offset_mm: {type: number, default: 0, unit: mm, description: Shift a level slot right from the centre of the shoe opening.}
   min_shoe_mm: {type: number, min: 1, unit: mm, description: Narrowest base across the exterior.}
   max_shoe_mm: {type: number, min: 1, unit: mm, description: Widest base across the exterior.}
   side_clearance_mm: {type: number, min: 0.1, unit: mm, description: Gap at each side of the widest base.}
@@ -26,6 +27,9 @@ inputs:
   stop_rise_mm: {type: number, min: 0, unit: mm, description: Height and run of the optional front ramp.}
   stop_land_mm: {type: number, min: 0, unit: mm, description: Flat at the top of each optional stop.}
   seat_pitch_deg: {type: number, min: 0, max: 15, default: 0, unit: deg, description: Forward rise for a short open sleeve.}
+  relief_centres_mm: {type: array, default: [], unit: mm, description: Increasing distances from the wall to fastener reliefs on both level shelves.}
+  relief_width_mm: {type: number, default: 0, min: 0, unit: mm, description: Width of each flat relief floor before fillets.}
+  relief_depth_mm: {type: number, default: 0, min: 0, unit: mm, description: Depth below the bearing face with equal run on each ramp.}
 match:
   fields:
     style: [battery_base]

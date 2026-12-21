@@ -10,17 +10,35 @@ from helper._framework.validation import local
 
 
 def tool_pose(source, p, ref):
+    """Return a common Blender pose for rendering and sweeping the GLB."""
     fit = p["fit"]
     path = local(source, ref["model_file"])
     if sha256(path.read_bytes()).hexdigest() != ref["model_sha256"]:
         raise ValueError("Tool reference changed. Review dimensions and pose before rebuilding.")
     if p["style"] == "battery_base":
-        angle = radians(p.get("seat_pitch_deg", 0))
+        pitch = p.get("seat_pitch_deg", 0)
+        if "bearing_height_mm" in ref:
+            if pitch or p["seat_rise_mm"]:
+                raise ValueError("An explicit bearing height requires level shelves")
+            up = p["seat_y_mm"] + fit["seat_gap_mm"] - ref["bearing_height_mm"]
+            return path, [ref["origin_x_mm"], -ref["origin_z_mm"], up], ref["rotation_deg"]
+        angle = radians(pitch)
         t, y = p["plate_mm"], p["seat_y_mm"]
         dz, dy = ref["tool_rear_mm"]-t, ref["shoe_datum_y_mm"]-y
-        return path, t+dz*cos(angle)-dy*sin(angle), y+dy*cos(angle)+dz*sin(angle), -1
+        rear = t + dz*cos(angle) - dy*sin(angle)
+        up = y + dy*cos(angle) + dz*sin(angle)
+        return path, [0, -rear, up], [90, -90+pitch, 90] if pitch else [0, -90, 180]
     axis_height = ref["height_mm"] - p["head_diameter_mm"]/2
-    return path, fit["tool_rear_mm"], p["axis_y_mm"] - fit["seat_drop_mm"] - axis_height, 1
+    up = p["axis_y_mm"] - fit["seat_drop_mm"] - axis_height
+    return path, [0, -fit["tool_rear_mm"], up], [0, 90, 180]
+
+
+def holder_transform(position, angles):
+    """Convert GLB Y-up to Blender Z-up, apply the pose, then use holder Z-out."""
+    to_blender = trimesh.transformations.rotation_matrix(radians(90), [1, 0, 0])
+    pose = trimesh.transformations.euler_matrix(*np.radians(angles))
+    pose[:3, 3] = position
+    return to_blender.T @ pose @ to_blender
 
 
 def manifold(mesh):
@@ -31,20 +49,19 @@ def manifold(mesh):
 
 
 def check_fit(mesh, source, p, ref):
-    path, rear, up, sign = tool_pose(source, p, ref)
+    path, position, angles = tool_pose(source, p, ref)
     fit = p["fit"]
     holder = manifold(mesh)
     scene = trimesh.load_scene(path)
     contacts = []
     sides = set()
+    stop_sides = set()
     lift = fit["insertion_lift_mm"]
-    pitch = radians(p.get("seat_pitch_deg", 0))
+    placement = holder_transform(position, angles)
     for name in scene.graph.nodes_geometry:
         transform, key = scene.graph[name]
         part = scene.geometry[key].copy().apply_transform(transform)
-        a, b, c = part.vertices.T * 1000
-        part.vertices = np.column_stack((-sign*b, up-sign*a*cos(pitch)-c*sin(pitch),
-                                         rear-c*cos(pitch)+sign*a*sin(pitch)))
+        part.apply_scale(1000).apply_transform(placement)
         if part.bounds[0, 2] < 0:
             raise ValueError(f"{name} crosses the wall plane")
         if part.bounds[0, 2] > p["depth"] or part.bounds[1, 1]+lift < mesh.bounds[0, 1]:
@@ -56,19 +73,31 @@ def check_fit(mesh, source, p, ref):
             sweep = md.Manifold.batch_hull([start, end])
             if (holder ^ sweep).volume() > 1e-6:
                 raise ValueError(f"{name} obstructs insertion or lowering")
-        probe = tool.translate([0, -fit["contact_probe_mm"], 0])
-        contact = holder ^ probe
+        contact = holder ^ tool.translate([0, -fit["contact_probe_mm"], 0])
         if contact.volume() > 1e-6:
             contacts.append(name)
-            for piece in contact.decompose():
-                lo, _, _, hi, _, _ = piece.bounding_box()
-                if hi < 0:
-                    sides.add("left")
-                if lo > 0:
-                    sides.add("right")
+            sides.update(contact_sides(contact))
+            if fit.get("forward_probe_mm"):
+                pulled = tool.translate([0, 0, fit["forward_probe_mm"]])
+                stop_sides.update(contact_sides(holder ^ pulled))
     expected = ref.get("expected_contacts", fit.get("expected_contacts"))
     if len(sides) != 2 or sorted(contacts) != sorted(expected):
         raise ValueError(f"{ref['id']} probe reached {contacts} on {sides}")
-    return dict(reference=ref["id"], insertion_lift_mm=lift, contact_sides=sorted(sides),
-                components=len(scene.graph.nodes_geometry), probe_contacts=sorted(contacts),
-                scope="Bare tool. No wall hardware, fitted pack, belt clip or load test.")
+    result = dict(reference=ref["id"], insertion_lift_mm=lift, contact_sides=sorted(sides),
+                  components=len(scene.graph.nodes_geometry), probe_contacts=sorted(contacts),
+                  scope="Bare tool. No wall hardware, fitted pack, belt clip or load test.")
+    if fit.get("forward_probe_mm"):
+        if len(stop_sides) != 2:
+            raise ValueError(f"{ref['id']} straight pull missed a front stop")
+        result.update(forward_probe_mm=fit["forward_probe_mm"], stop_sides=sorted(stop_sides))
+    return result
+
+
+def contact_sides(contact):
+    for piece in contact.decompose():
+        if piece.volume() > 1e-6:
+            lo, _, _, hi, _, _ = piece.bounding_box()
+            if hi < 0:
+                yield "left"
+            if lo > 0:
+                yield "right"

@@ -89,6 +89,9 @@ def part_pages(folder, source, data):
             fit = report["fit"]
             tech.append(f"The sweep uses a {fit['insertion_lift_mm']} mm lift and a straight slide, then lowers the tool. "
                         f"The extra contact probe reached {', '.join(fit['probe_contacts'])}. {fit['scope']}")
+            if "forward_probe_mm" in fit:
+                tech.append(f"Pulling the model forward {fit['forward_probe_mm']} mm at its seated height "
+                            "brings the casing into both front lips. The ramps allow lift-out.")
         if "fits" in report:
             human.append(f"The {data['max_shoe_mm']+2*data['side_clearance_mm']:g} mm guide spacing is for "
                          f"bases measuring {data['min_shoe_mm']}–{data['max_shoe_mm']} mm across. "

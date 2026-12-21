@@ -22,7 +22,7 @@ def action(**kwargs):
 
     def blocked(p, u, v, clearance):
         # Keep only the usable portion of the back grid inside the opening.
-        in_slot = u+clearance <= p["inner"] and v < low
+        in_slot = abs(u)+clearance <= p["inner"] and v < low
         radial = hypot(u, max(low-v, 0, v-high))
         return not in_slot and radial+clearance > p["tip"]
 
